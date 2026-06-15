@@ -6,31 +6,31 @@
    THEME CSS VARIABLES (LIGHT DEFAULTS AND DARK PRESETS)
    ═══════════════════════════════════════════════════════════ */
 :root, [data-theme="light"] {
-  --bg-primary: #F7F0E8;
-  --bg-secondary: #F0E6D8;
-  --card-bg: #FEFCF8;
-  --color-accent-primary: #B8436E;
-  --color-accent-hover: #A3345A;
-  --color-accent-secondary: #A07840;
-  --color-accent-highlight: #C4604A;
-  --text-primary: #1E1610;
-  --text-secondary: #4A3C34;
-  --text-muted: #7A6A5E;
-  --color-border-primary: #E0D0BE;
+  --bg-primary: #F7F1E8;
+  --bg-secondary: #EDE6D9;
+  --card-bg: #FCFAF5;
+  --color-accent-primary: #006B6B;
+  --color-accent-hover: #005757;
+  --color-accent-secondary: #818263;
+  --color-accent-highlight: #1F4A7A;
+  --text-primary: #1C2422;
+  --text-secondary: #4C5451;
+  --text-muted: #78827F;
+  --color-border-primary: #E5DFC4;
 }
 
 [data-theme="dark"] {
-  --bg-primary: #101814;
-  --bg-secondary: #15211C;
-  --card-bg: #1A2922;
-  --color-accent-primary: #3FA3A3;
-  --color-accent-hover: #4FB3B3;
-  --color-accent-secondary: #A8B08A;
-  --color-accent-highlight: #6B8EC5;
-  --text-primary: #F2F1EC;
-  --text-secondary: #C7CCC2;
-  --text-muted: #8C9488;
-  --color-border-primary: #2B3C34;
+  --bg-primary: #04060A;
+  --bg-secondary: #070C14;
+  --card-bg: #0A1020;
+  --color-accent-primary: #00E5CC;
+  --color-accent-hover: #00B8A4;
+  --color-accent-secondary: #A07840;
+  --color-accent-highlight: #4A5A70;
+  --text-primary: #E8EDF5;
+  --text-secondary: #8A9BB8;
+  --text-muted: #4A5A70;
+  --color-border-primary: rgba(255, 255, 255, 0.05);
 }
 
 @theme {
@@ -142,7 +142,7 @@ html, body, .premium-card, .glass-panel, header, nav, footer, div, section, p, h
   /* Dot grid removed per user request */
 }
 
-/* Glassmorphism/Tactile paper panels */
+/* Glassmorphism/Tactile paper panels and premium cards with dynamic hover highlights */
 .glass-panel {
   background-color: var(--card-bg);
   border: 1px solid var(--color-border-primary);
@@ -152,6 +152,33 @@ html, body, .premium-card, .glass-panel, header, nav, footer, div, section, p, h
 .glass-panel:hover {
   border-color: var(--color-accent-primary);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+}
+
+.glass-panel, .premium-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-panel::before, .premium-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(
+    320px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    var(--color-accent-primary) 0%,
+    transparent 100%
+  );
+  pointer-events: none;
+  opacity: 0;
+  z-index: 5;
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel:hover::before, .premium-card:hover::before {
+  opacity: 0.08;
 }
 
 /* ═══════════════════════════════════════════════════════════
@@ -235,18 +262,45 @@ section + section {
   background-color: var(--card-bg) !important;
 }
 [data-theme="dark"] .bg-\[\#FFFDF9\]\/95 {
-  background-color: rgba(26, 41, 34, 0.95) !important;
+  background-color: rgba(24, 24, 24, 0.95) !important;
 }
 [data-theme="dark"] .bg-\[\#FFFDF9\]\/90 {
-  background-color: rgba(26, 41, 34, 0.90) !important;
+  background-color: rgba(24, 24, 24, 0.90) !important;
 }
 [data-theme="dark"] .bg-\[\#FFFDF9\]\/60 {
-  background-color: rgba(26, 41, 34, 0.60) !important;
+  background-color: rgba(24, 24, 24, 0.60) !important;
 }
 [data-theme="dark"] .hover\:bg-\[\#F3EBE0\]:hover {
   background-color: var(--bg-secondary) !important;
 }
 [data-theme="dark"] .bg-\[\#241C1A\] {
-  background-color: #0d1411 !important;
+  background-color: #050505 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PREMIUM LIGHT MODE PAPER TEXTURE & DESKTOP CURSOR HIDING
+   ═══════════════════════════════════════════════════════════ */
+body.custom-cursor-active,
+body.custom-cursor-active a,
+body.custom-cursor-active button,
+body.custom-cursor-active [role="button"],
+body.custom-cursor-active input,
+body.custom-cursor-active select,
+body.custom-cursor-active textarea,
+body.custom-cursor-active .glass-panel,
+body.custom-cursor-active .premium-card {
+  cursor: none !important;
+}
+
+/* Elite Architectural Paper Overlay (only in light theme to lock in premium editorial journal feel) */
+[data-theme="light"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999999;
+  opacity: 0.038;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paper-bump'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04' numOctaves='4' stitchTiles='stitch' result='noise'/%3E%3CfeDiffuseLighting in='noise' lighting-color='%23fbf8f3' surfaceScale='3'%3E%3CfeDistantLight azimuth='60' elevation='50'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paper-bump)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
 }
 

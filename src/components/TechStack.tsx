@@ -298,17 +298,20 @@ export default function TechStack() {
                   stroke: #B8436E;
                   stroke-width: 2;
                   stroke-dasharray: 6, 6;
+                  fill: none !important;
                   animation: signalPacketFlow 2s linear infinite;
                   filter: drop-shadow(0 0 2px rgba(184, 67, 110, 0.15));
                 }
                 .laser-dim {
                   stroke: #E0D0BE;
                   stroke-width: 1;
+                  fill: none !important;
                   transition: stroke 0.4s ease;
                 }
                 .laser-highlighted {
                   stroke: rgba(184, 67, 110, 0.25);
                   stroke-width: 1.2;
+                  fill: none !important;
                   stroke-dasharray: 4, 4;
                 }
                 @keyframes packetTravel {

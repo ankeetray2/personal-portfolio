@@ -1,11 +1,7 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
-
+import React from "react";
 import { motion } from "motion/react";
 import { RESEARCH } from "../lib/data";
-import { BookOpen } from "lucide-react";
+import Eyebrow from "./Eyebrow";
 
 export default function Research() {
   const containerVariants = {
@@ -19,36 +15,34 @@ export default function Research() {
   };
 
   const cardVariants = {
-    hidden: { opacity: 0, y: 25 },
+    hidden: { opacity: 0, y: 20 },
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.5, ease: "easeOut" }
+      transition: { duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }
     }
   };
 
   return (
     <section
       id="research"
-      className="bg-apricot-secondary py-24 relative overflow-hidden"
+      className="bg-[var(--bg-primary)] py-24 border-t border-white/5 relative overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-6">
+      {/* Structural ambient light vignette */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] h-[350px] bg-[#00E5CC]/[0.01] rounded-full blur-[90px] pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-6 md:px-10 relative z-10">
         
-        {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-16 select-none">
-          <span className="font-mono text-[11px] font-bold text-apricot-accent tracking-[0.25em] uppercase">
-            // MATHEMATICAL & SYSTEMS CORE
-          </span>
-          <h2 
-            className="font-serif italic font-medium text-apricot-text mt-3"
-            style={{ fontSize: "clamp(28px, 5vw, 48px)", lineHeight: "1.15" }}
-          >
-            What I Study to Build Better.
+        {/* Header section */}
+        <div className="flex flex-col items-center text-center mb-16 select-none animate-fadeIn">
+          <Eyebrow text="ACADEMIC & SECTOR EXPOSURE" className="mb-4" />
+          <h2 className="font-serif font-semibold text-[#E8EDF5] tracking-tight"
+              style={{ fontSize: "clamp(32px, 5vw, 52px)", lineHeight: "1.15" }}>
+            Raw Underpinnings.
           </h2>
-          <hr className="w-12 h-px border-none bg-apricot-border mt-4 mx-auto" />
         </div>
 
-        {/* 3-Column Grid */}
+        {/* 3-Panel grid layout */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -60,36 +54,40 @@ export default function Research() {
             <motion.div
               key={index}
               variants={cardVariants}
-              whileHover={{ y: -4, borderColor: "#B8436E" }}
-              className="premium-card p-6 flex flex-col justify-between text-left h-full border border-apricot-border border-l-2 border-l-apricot-accent bg-apricot-card rounded transition-all duration-300 min-w-0"
-              style={{ wordBreak: "break-word" }}
+              className="group relative flex flex-col justify-between p-6 bg-[#0A1020]/40 backdrop-blur-[12px] -webkit-backdrop-blur-[12px] border border-white/5 rounded-xl shadow-[0_4px_24px_rgba(0,0,0,0.4)] transition-all duration-300 transform hover:-translate-y-0.5"
             >
-              <div>
-                {/* Category block */}
-                <div className="flex items-center justify-between font-mono text-[10px] tracking-wider mb-4">
-                  <span className="text-apricot-accent font-bold uppercase">
-                    {card.category}
+              {/* Internal card spot lighting */}
+              <div className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-0 bg-[radial-gradient(150px_circle_at_50%_10%,rgba(0,229,204,0.02)_0%,transparent_100%)]" />
+
+              <div className="relative z-10 flex flex-col h-full justify-between">
+                <div>
+                  {/* Category Tracker */}
+                  <span className="block font-mono text-[10px] text-[#2A3445] group-hover:text-[#4A5A70] tracking-wider uppercase mb-3 select-none">
+                    RESEARCH REGISTER // {card.category}
                   </span>
-                  <BookOpen className="w-3.5 h-3.5 text-apricot-text-dim" />
+
+                  {/* Document Title */}
+                  <h3 className="font-serif font-bold text-[16px] text-[#E8EDF5] tracking-tight leading-snug mb-4">
+                    {card.title}
+                  </h3>
+
+                  {/* Core Narrative excerpt with left border */}
+                  <div className="border-l-2 border-[#00E5CC]/15 group-hover:border-[#00E5CC]/35 pl-3.5 mb-6 transition-colors">
+                    <p className="font-sans text-[13px] text-[#8A9BB8] leading-[1.6] italic">
+                      "{card.note}"
+                    </p>
+                  </div>
                 </div>
 
-                {/* Title */}
-                <h3 className="font-serif font-bold text-apricot-text text-lg leading-snug">
-                  {card.title}
-                </h3>
-
-                {/* Optional Note excerpt italicized review */}
-                <p className="font-sans text-xs sm:text-sm text-apricot-text-muted mt-3.5 leading-relaxed italic border-t border-apricot-border/40 pt-3">
-                  "{card.note}"
-                </p>
+                {/* Citation bottom row */}
+                <div className="font-mono text-[10px] text-[#007A6E] select-none pt-2">
+                  <span className="text-[#3A4A60] mr-1.5">SOURCE:</span>
+                  <span>{card.source.toUpperCase()}</span>
+                </div>
               </div>
 
-              {/* Source bottom */}
-              <div className="font-mono text-[10px] text-apricot-text-dim mt-6 flex items-center gap-1 uppercase tracking-wider">
-                <span>AUTHOR:</span>
-                <span className="text-apricot-text font-medium">{card.source}</span>
-              </div>
-
+              {/* Bottom linear accent indicator on hover */}
+              <div className="absolute bottom-0 left-0 h-[1px] bg-[#00E5CC] w-0 group-hover:w-[120px] transition-all duration-300" />
             </motion.div>
           ))}
         </motion.div>

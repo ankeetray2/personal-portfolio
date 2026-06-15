@@ -4,6 +4,7 @@
  */
 
 import React, { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
 import CollaborationMarquee from "./components/CollaborationMarquee";
@@ -23,12 +24,56 @@ import Footer from "./components/Footer";
 import SiteMap from "./components/SiteMap";
 import VercelAnalytics from "./components/VercelAnalytics";
 import ScrollReveal from "./components/ScrollReveal";
-import { Map } from "lucide-react";
+import { Map, ArrowUp } from "lucide-react";
+import PremiumCursor from "./components/PremiumCursor";
 
 export default function App() {
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    if (typeof window !== "undefined") {
+      const stored = localStorage.getItem("theme");
+      if (stored === "light" || stored === "dark") {
+        return stored as 'light' | 'dark';
+      }
+    }
+    return "light";
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("theme", theme);
+  }, [theme]);
+
+  // Synchronize dynamic mouse coordinate styling across tactile glass and premium panels
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      const target = e.target as HTMLElement;
+      const card = target.closest('.glass-panel, .premium-card') as HTMLElement;
+      if (card) {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+      }
+    };
+
+    window.addEventListener('mousemove', handleMouseMove);
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove);
+    };
+  }, []);
+
   const [readingProgress, setReadingProgress] = useState(0);
   const [activeSegment, setActiveSegment] = useState<string | null>(null);
   const [siteMapOpen, setSiteMapOpen] = useState(false);
+  const [showBackToTop, setShowBackToTop] = useState(false);
+
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  };
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -57,6 +102,11 @@ export default function App() {
 
   useEffect(() => {
     const handleScroll = () => {
+      const docScrollTop = window.scrollY || document.documentElement.scrollTop;
+      
+      // Control Back to Top visibility past the Hero section
+      setShowBackToTop(docScrollTop > 450);
+
       const projectsEl = document.getElementById("projects");
       const engineeringLogEl = document.getElementById("engineering-log");
 
@@ -66,7 +116,6 @@ export default function App() {
       const engineeringLogRect = engineeringLogEl.getBoundingClientRect();
 
       // Find the absolute top and bottom coordinates relative to the page document
-      const docScrollTop = window.scrollY || document.documentElement.scrollTop;
       const startY = docScrollTop + projectsRect.top;
       const endY = docScrollTop + engineeringLogRect.bottom;
 
@@ -106,21 +155,65 @@ export default function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-apricot-bg overflow-x-hidden font-sans text-apricot-text antialiased">
+    <motion.div
+      style={{
+        "--bg-primary": theme === "light" ? "#F7F1E8" : "#04060A",
+        "--bg-secondary": theme === "light" ? "#EDE6D9" : "#070C14",
+        "--card-bg": theme === "light" ? "#FCFAF5" : "#0A1020",
+        "--color-accent-primary": theme === "light" ? "#006B6B" : "#00E5CC",
+        "--color-accent-hover": theme === "light" ? "#005757" : "#00B8A4",
+        "--color-accent-secondary": theme === "light" ? "#818263" : "#A07840",
+        "--color-accent-highlight": theme === "light" ? "#1F4A7A" : "#4A5A70",
+        "--text-primary": theme === "light" ? "#1C2422" : "#E8EDF5",
+        "--text-secondary": theme === "light" ? "#4C5451" : "#8A9BB8",
+        "--text-muted": theme === "light" ? "#78827F" : "#4A5A70",
+        "--color-border-primary": theme === "light" ? "#E5DFC4" : "rgba(255, 255, 255, 0.05)",
+        "--neon-glow": theme === "light" ? "none" : "0 0 40px rgba(0, 229, 204, 0.45), 0 0 80px rgba(0, 229, 204, 0.15)",
+        "--btn-glow": theme === "light" ? "transparent" : "rgba(0, 229, 204, 0.4)",
+      } as any}
+      animate={{
+        "--bg-primary": theme === "light" ? "#F7F1E8" : "#04060A",
+        "--bg-secondary": theme === "light" ? "#EDE6D9" : "#070C14",
+        "--card-bg": theme === "light" ? "#FCFAF5" : "#0A1020",
+        "--color-accent-primary": theme === "light" ? "#006B6B" : "#00E5CC",
+        "--color-accent-hover": theme === "light" ? "#005757" : "#00B8A4",
+        "--color-accent-secondary": theme === "light" ? "#818263" : "#A07840",
+        "--color-accent-highlight": theme === "light" ? "#1F4A7A" : "#4A5A70",
+        "--text-primary": theme === "light" ? "#1C2422" : "#E8EDF5",
+        "--text-secondary": theme === "light" ? "#4C5451" : "#8A9BB8",
+        "--text-muted": theme === "light" ? "#78827F" : "#4A5A70",
+        "--color-border-primary": theme === "light" ? "#E5DFC4" : "rgba(255, 255, 255, 0.05)",
+        "--neon-glow": theme === "light" ? "none" : "0 0 40px rgba(0, 229, 204, 0.45), 0 0 80px rgba(0, 229, 204, 0.15)",
+        "--btn-glow": theme === "light" ? "transparent" : "rgba(0, 229, 204, 0.4)",
+      } as any}
+      transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
+      className="relative min-h-screen bg-apricot-bg overflow-x-hidden font-sans text-apricot-text antialiased"
+    >
+      {/* Premium Multi-Layer Ambient Cursor */}
+      <PremiumCursor theme={theme} />
       
       {/* Slim Dynamic Reading Depth Progress Bar */}
       <div 
-        className="fixed top-0 left-0 h-[2.5px] bg-[#B8436E] z-50 transition-all duration-100 ease-out"
+        className="fixed top-0 left-0 h-[2.5px] bg-[var(--color-accent-primary)] z-50 transition-all duration-100 ease-out"
         style={{ width: `${readingProgress}%` }}
       />
 
       {/* Embedded Mini Section Track Indicator pill (Floating top-right below nav) */}
-      {activeSegment && (
-        <div className="fixed top-5 right-6 z-40 bg-[#FFFDF9] border border-apricot-border/80 p-1.5 px-3 rounded font-mono text-[8.5px] font-bold text-[#B8436E] uppercase tracking-widest shadow-sm select-none transition-all duration-300 pointer-events-none md:flex hidden items-center gap-1.5 animate-fadeIn">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#B8436E] animate-pulse" />
-          <span>READING DEPTH: {Math.round(readingProgress)}% · {activeSegment}</span>
-        </div>
-      )}
+      <AnimatePresence>
+        {activeSegment && (
+          <motion.div
+            key="reading-depth-indicator"
+            initial={{ opacity: 0, y: -20, x: 0 }}
+            animate={{ opacity: 1, y: 0, x: 0 }}
+            exit={{ opacity: 0, y: -20, x: 0 }}
+            transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
+            className="fixed top-5 right-6 z-40 bg-[#FFFDF9] border border-apricot-border/80 p-1.5 px-3 rounded font-mono text-[8.5px] font-bold text-[var(--color-accent-primary)] uppercase tracking-widest shadow-sm select-none pointer-events-none md:flex hidden items-center gap-1.5"
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-accent-primary)] animate-pulse" />
+            <span>READING DEPTH: {Math.round(readingProgress)}% · {activeSegment}</span>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Nav Header */}
       <Nav />
@@ -197,26 +290,66 @@ export default function App() {
       </main>
 
       {/* Layout footer credit benchmarks */}
-      <Footer />
+      <Footer theme={theme} setTheme={setTheme} />
+
+      {/* Back to Top floating button */}
+      <AnimatePresence>
+        {showBackToTop && (
+          <>
+            {/* Desktop floating 'Back to Top' button styled with the same glass-panel look as the Navigation Registry */}
+            <motion.button 
+              key="back-to-top-desktop"
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 15 }}
+              transition={{ duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
+              onClick={scrollToTop}
+              className="fixed bottom-[88px] right-6 z-40 glass-panel bg-[#FFFDF9] hover:bg-[#F3EBE0] border border-apricot-border/80 p-2.5 px-4 rounded shadow-md cursor-pointer hover:border-[var(--color-accent-primary)]/40 dark:hover:border-[#3FA3A3]/40 hover:shadow-lg transition-all duration-300 md:flex hidden items-center gap-2 group text-left select-none outline-none focus:ring-1 focus:ring-[var(--color-accent-primary)] dark:focus:ring-[#3FA3A3]"
+              aria-label="Scroll Back to Top"
+              title="Return to top of page"
+            >
+              <ArrowUp className="w-4 h-4 text-[var(--color-accent-primary)] dark:text-[#3FA3A3] group-hover:-translate-y-0.5 transition-transform" />
+              <div className="flex flex-col">
+                <span className="font-mono text-[8.5px] font-bold text-[#8C7A6B] leading-[1]">FLUIDITY DEPTH</span>
+                <span className="font-mono text-[9.5px] font-extrabold text-[var(--color-accent-primary)] dark:text-[#3FA3A3] tracking-wider mt-0.5 uppercase leading-[1]">BACK TO TOP</span>
+              </div>
+            </motion.button>
+
+            {/* Mobile touch-friendly floating trigger button, stacked gracefully above the mobile site map button */}
+            <motion.button 
+              key="back-to-top-mobile"
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.8 }}
+              transition={{ duration: 0.3 }}
+              onClick={scrollToTop}
+              className="fixed bottom-[72px] right-5 z-40 md:hidden flex w-11 h-11 rounded-full bg-[var(--color-accent-primary)] dark:bg-[#3FA3A3] text-white dark:text-black shadow-lg items-center justify-center cursor-pointer hover:bg-[var(--color-accent-hover)] dark:hover:bg-[#4FB3B3] transition-all"
+              aria-label="Scroll Back to Top"
+            >
+              <ArrowUp className="w-5 h-5 text-white dark:text-black" />
+            </motion.button>
+          </>
+        )}
+      </AnimatePresence>
 
       {/* Interactive, keyboard-discoverable Floating Site Map Indicator and Launcher */}
       <button 
         onClick={() => setSiteMapOpen(true)}
-        className="fixed bottom-6 right-6 z-40 bg-[#FFFDF9] hover:bg-[#F3EBE0] border border-apricot-border/80 p-2.5 px-4 rounded shadow-md cursor-pointer hover:border-[#B8436E]/40 hover:shadow-lg transition-all duration-300 md:flex hidden items-center gap-2 group text-left select-none outline-none focus:ring-1 focus:ring-[#B8436E]"
+        className="fixed bottom-6 right-6 z-40 bg-[#FFFDF9] hover:bg-[#F3EBE0] border border-apricot-border/80 p-2.5 px-4 rounded shadow-md cursor-pointer hover:border-[var(--color-accent-primary)]/40 hover:shadow-lg transition-all duration-300 md:flex hidden items-center gap-2 group text-left select-none outline-none focus:ring-1 focus:ring-[var(--color-accent-primary)]"
         aria-label="Open Site Map"
         title="Shortcut: M"
       >
-        <Map className="w-4 h-4 text-[#B8436E] group-hover:rotate-6 transition-transform" />
+        <Map className="w-4 h-4 text-[var(--color-accent-primary)] group-hover:rotate-6 transition-transform" />
         <div className="flex flex-col">
           <span className="font-mono text-[8.5px] font-bold text-[#8C7A6B] leading-[1]">NAVIGATION REGISTRY</span>
-          <span className="font-mono text-[9.5px] font-extrabold text-[#B8436E] tracking-wider mt-0.5 uppercase leading-[1]">PRESS [ M ] KEY</span>
+          <span className="font-mono text-[9.5px] font-extrabold text-[var(--color-accent-primary)] tracking-wider mt-0.5 uppercase leading-[1]">PRESS [ M ] KEY</span>
         </div>
       </button>
 
       {/* Touch-friendly trigger for mobile screens */}
       <button 
         onClick={() => setSiteMapOpen(true)}
-        className="fixed bottom-5 right-5 z-40 md:hidden flex w-11 h-11 rounded-full bg-[#B8436E] text-white shadow-lg items-center justify-center cursor-pointer hover:bg-[#A3345E] transition-all"
+        className="fixed bottom-5 right-5 z-40 md:hidden flex w-11 h-11 rounded-full bg-[var(--color-accent-primary)] text-white shadow-lg items-center justify-center cursor-pointer hover:bg-[var(--color-accent-hover)] transition-all"
         aria-label="Open Navigation Index Map"
       >
         <Map className="w-5 h-5 text-white" />
@@ -228,6 +361,6 @@ export default function App() {
       {/* Vercel Web Analytics tracker & widget controller */}
       <VercelAnalytics />
 
-    </div>
+    </motion.div>
   );
 }
