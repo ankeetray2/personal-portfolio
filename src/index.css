@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-syne: "Syne", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Custom Color Tokens for Deep Field Theme */
+  --color-abyss: #050A14;
+  --color-navy: #0A1628;
+  --color-panel: #0F1E35;
+  --color-border: #1A3A5C;
+  --color-ice: #4A9EBF;
+  --color-teal: #2DD4BF;
+  --color-frost: #E8F4FD;
+  --color-muted: #7BA7BC;
+  --color-dim: #3D6478;
+
+  /* Custom Timing Curves for Premium Feel */
+  --animate-pulse: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Global configurations and smooth scrolling */
+html {
+  scroll-behavior: smooth;
+  background-color: #050A14;
+  color: #E8F4FD;
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background-color: rgba(74, 158, 191, 0.3);
+  color: #E8F4FD;
+}
+
+/* Custom interactive rings */
+.focus-ring {
+  outline: none;
+}
+.focus-ring:focus-visible {
+  outline: 2px solid #4A9EBF;
+  outline-offset: 2px;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050A14;
+}
+::-webkit-scrollbar-thumb {
+  background: #1A3A5C;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4A9EBF;
+}
+
+/* Dot grid background design */
+.dot-grid {
+  background-size: 24px 24px;
+  background-image: radial-gradient(circle, rgba(74, 158, 191, 0.08) 1px, transparent 1px);
+}
+
+/* Glassmorphism panels */
+.glass-panel {
+  background-color: rgba(15, 30, 53, 0.7);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(26, 58, 92, 0.4);
+  border-radius: 0.75rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.glass-panel:hover {
+  border-color: rgba(74, 158, 191, 0.5);
+}
