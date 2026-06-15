@@ -22,7 +22,6 @@ import {
   AlertTriangle
 } from "lucide-react";
 
-// Technical components interface returned from Synthesis API
 interface SynthesizedComponent {
   name: string;
   category: string;
@@ -47,7 +46,6 @@ const SUGGESTIONS = [
   "Real-time grid priority routing pipeline for 50k autonomous buses"
 ];
 
-// Pristine prebaked model for instant load or fallback demo
 const PREBAKED_SYSTEM: SynthesizedData = {
   title: "Aegis Ledger & Liquidity Engine",
   tagline: "High-throughput fiat-to-USDC compliance settlement bridge",
@@ -58,7 +56,7 @@ const PREBAKED_SYSTEM: SynthesizedData = {
       category: "Endpoint Edge",
       specs: [
         "In-browser BIP-44 key generation and ECDSA signatures",
-        "Deterministic local payload locking preventing relay intercepts",
+        "Deterministic local payload locking preventing replay intercepts",
         "Payload sequence nonce tagging to defeat replay injections"
       ],
       latency: "< 3ms local",
@@ -128,7 +126,6 @@ export default function AISynthesisLab() {
   const [apiReady, setApiReady] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  // Poll server state on mount to verify if API secret is defined
   useEffect(() => {
     async function checkSvc() {
       try {
@@ -142,7 +139,6 @@ export default function AISynthesisLab() {
     checkSvc();
   }, []);
 
-  // Loading terminal step animation loop
   useEffect(() => {
     if (!loading) return;
     const interval = setInterval(() => {
@@ -193,11 +189,8 @@ export default function AISynthesisLab() {
 
     } catch (err: any) {
       console.warn("AI synthesis failed, engaging robust pre-baked fallback:", err);
-      // Generate a slightly variation-heavy prebaked layout based on user's theme if possible,
-      // but ensure we state the error condition gracefully so they know.
       setErrorMessage(`Gemini Synthesis fell back to sandbox: ${err.message || "Connection timeout."}`);
       
-      // Customize prebaked title to fit input somewhat
       const customizedBackup = { ...PREBAKED_SYSTEM };
       if (problem.toLowerCase().includes("carbon") || problem.toLowerCase().includes("credit")) {
         customizedBackup.title = "Veridian Carbon Exchange Layer";
@@ -208,16 +201,13 @@ export default function AISynthesisLab() {
       }
       setSystemData(customizedBackup);
     } finally {
-      // Small pause to let user read final terminal log beautifully
       setTimeout(() => {
         setLoading(false);
       }, 800);
     }
   }
 
-  // Calculate coordinates for drawing component node map dynamically inside a star layout
   const getNodeCoordinates = (index: number, total: number) => {
-    // Center is (230, 110). Radius is 75px. Place nodes in circle or pipeline.
     const centerX = 230;
     const centerY = 110;
     const radius = 78;
@@ -230,59 +220,62 @@ export default function AISynthesisLab() {
   };
 
   return (
-    <div className="mt-20 border-t border-[#1A3A5C]/35 pt-20">
+    <div className="mt-24 border-t border-apricot-border pt-20">
       
       {/* Title section */}
-      <div className="flex flex-col items-center text-center mb-12">
-        <div className="inline-flex items-center gap-1.5 bg-[#2DD4BF]/5 border border-[#2DD4BF]/20 px-3 py-1 rounded-full text-[10px] font-mono text-[#2DD4BF] uppercase tracking-wider mb-4 animate-pulse">
-          <Sparkles className="w-3.5 h-3.5" />
+      <div className="flex flex-col items-center text-center mb-12 select-none">
+        <div className="inline-flex items-center gap-1.5 bg-apricot-accent/5 border border-apricot-border px-3 py-1 rounded text-[10px] font-mono text-apricot-accent uppercase tracking-wider mb-4 animate-pulse">
+          <Sparkles className="w-3.5 h-3.5 text-apricot-accent" />
           AI ENGINE INTEGRATED MULTI-PERSONA CO-PILOT
         </div>
-        <h3 className="font-syne font-extrabold text-[#E8F4FD] text-2xl sm:text-3xl uppercase tracking-tight">
-          AI Systems Synthesis Lab
+        <h3 
+          className="font-serif italic font-medium text-apricot-text mt-3"
+          style={{ fontSize: "clamp(24px, 4vw, 36px)", lineHeight: "1.15" }}
+        >
+          Systems Design Synthesis Lab
         </h3>
-        <p className="font-sans text-xs sm:text-sm text-[#7BA7BC] mt-2 max-w-xl">
-          Designed for our review board. Input any heavy business, industrial logistics, or compliant payment problem. The server-side Gemini intelligence compiles custom production-grade software topologies.
+        <p className="font-sans text-xs sm:text-sm text-apricot-text-muted mt-2 max-w-xl">
+          State your custom constraints: industrial rosters, spatial predictions, or clearing ledgers. The server-side Gemini intelligence compiles compliant software topologies in real time.
         </p>
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-stretch max-w-6xl mx-auto text-left">
         
-        {/* Left Input Console (5 Columns) */}
+        {/* Left Input Console (Full width/max width centered) */}
         <div className="xl:col-span-12 lg:col-span-12 flex flex-col gap-6 max-w-4xl mx-auto w-full">
           
-          <div className="glass-panel p-6 bg-[#0F1E35]/15 border border-[#1A3A5C]/45 rounded-xl flex flex-col justify-between relative overflow-hidden">
-            <div className="absolute inset-0 bg-[#050A14]/15 bg-[radial-gradient(#2DD4BF02_1px,transparent_1px)] bg-[size:16px_16px] pointer-events-none"></div>
+          <div className="premium-card p-6 bg-apricot-card border border-apricot-border rounded flex flex-col justify-between relative overflow-hidden">
+            <div className="absolute inset-0 bg-apricot-secondary/20 bg-[radial-gradient(rgba(192,79,131,0.01)_1px,transparent_1px)] bg-[size:16px_16px] pointer-events-none"></div>
             
             <div className="relative z-10 w-full">
-              <div className="flex items-center justify-between pb-3.5 border-b border-[#1A3A5C]/25 mb-4 select-none">
-                <span className="font-mono text-[10px] text-[#2DD4BF] font-extrabold uppercase tracking-wide flex items-center gap-1.5">
-                  <Terminal className="w-4 h-4 text-[#2DD4BF]" />
-                  SYSTEM COMPILATION PROMPT HEADER
+              <div className="flex items-center justify-between pb-3.5 border-b border-apricot-border mb-4 select-none">
+                <span className="font-mono text-[10px] text-apricot-accent font-extrabold uppercase tracking-widest flex items-center gap-1.5">
+                  <Terminal className="w-4 h-4 text-apricot-accent" />
+                  SYSTEM INTEGRITY DICTIONARY INPUTS
                 </span>
-                <span className="font-mono text-[9px] text-[#3D6478]">
-                  {apiReady ? "● SERVICE_SECURE_READY" : "● DEMO_SANDBOX_STABLE"}
+                <span className="font-mono text-[9px] text-apricot-text-dim">
+                  {apiReady ? "● SECURE_CHANNEL::LOADED" : "● LOCAL_SANDBOX_STABLE"}
                 </span>
               </div>
 
               <textarea
                 value={problem}
                 onChange={(e) => setProblem(e.target.value)}
-                placeholder="State your infrastructure problem (e.g., 'We need to clear real-time biometric access events for 15,000 mine workers in severe-connectivity regions and track safety credentials on-chain.')"
-                className="w-full h-24 bg-[#050A14] border border-[#1A3A5C]/60 focus:border-[#2DD4BF]/50 rounded-lg p-3 text-xs text-[#E8F4FD] placeholder-[#3D6478] focus:outline-none focus:ring-1 focus:ring-[#2DD4BF]/25 resize-none font-sans"
+                placeholder="State your heavy-industry or fintech project problem (e.g., 'We need to clear real-time safety credentials for 15,000 metallurgical steel plant workers and ledger audit hashes securely on-chain.')"
+                className="w-full h-24 bg-apricot-secondary border border-apricot-border focus:border-apricot-accent rounded p-3 text-xs text-apricot-text placeholder-apricot-text-dim focus:outline-none focus:ring-1 focus:ring-apricot-accent/20 resize-none font-sans"
               />
 
               {/* Suggestion Pills */}
               <div className="mt-4">
-                <span className="font-mono text-[9px] text-[#3D6478] uppercase font-bold block mb-2">
-                  // QUICK SAMPLE TEMPLATES:
+                <span className="font-mono text-[9px] text-apricot-text-dim uppercase font-bold block mb-2 select-none">
+                  // PREPARED SIMILES REGISTER:
                 </span>
                 <div className="flex flex-wrap gap-2">
                   {SUGGESTIONS.map((s, idx) => (
                     <button
                       key={idx}
                       onClick={() => setProblem(s)}
-                      className="text-left font-mono text-[10px] text-[#7BA7BC] bg-[#050A14] hover:text-[#2DD4BF] hover:bg-[#0F1E35]/40 border border-[#1A3A5C]/50 rounded-md px-3 py-1.5 transition-colors cursor-pointer"
+                      className="text-left font-mono text-[10px] text-apricot-text-muted bg-apricot-bg hover:text-apricot-accent hover:bg-apricot-secondary border border-apricot-border rounded px-3 py-1.5 transition-colors cursor-pointer select-none"
                     >
                       ▪ {s}
                     </button>
@@ -292,35 +285,35 @@ export default function AISynthesisLab() {
 
               {/* Error messages if any */}
               {errorMessage && (
-                <div className="mt-4 p-2.5 bg-[#ef4444]/5 border border-[#ef4444]/20 rounded text-[10px] font-mono text-[#ef4444] flex items-center gap-1.5 leading-tight">
-                  <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+                <div className="mt-4 p-2.5 bg-red-50 border border-red-200 rounded text-[10px] font-mono text-red-750 flex items-center gap-1.5 leading-tight">
+                  <AlertTriangle className="w-3.5 h-3.5 text-red-600 shrink-0" />
                   <span>{errorMessage}</span>
                 </div>
               )}
 
               {/* Action trigger */}
-              <div className="mt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-t border-[#1A3A5C]/25 pt-4">
-                <div className="flex items-center gap-1 text-[10px] font-mono text-[#3D6478]">
-                  <Info className="w-3.5 h-3.5 text-[#4A9EBF]" />
-                  <span>Gemini generates authentic JSON schemas.</span>
+              <div className="mt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-t border-apricot-border pt-4">
+                <div className="flex items-center gap-1.5 text-[10px] font-mono text-apricot-text-dim select-none">
+                  <Info className="w-3.5 h-3.5 text-apricot-accent" />
+                  <span>Validates cryptographic balance structures automatically.</span>
                 </div>
                 <button
                   onClick={handleSynthesize}
                   disabled={loading || !problem.trim()}
-                  className={`px-5 py-2.5 rounded-lg font-mono text-xs font-extrabold uppercase tracking-wide transition-all duration-300 flex items-center justify-center gap-2 outline-none border cursor-pointer ${
+                  className={`px-5 py-2.5 rounded font-mono text-xs font-bold uppercase tracking-wide transition-all duration-300 flex items-center justify-center gap-2 outline-none border cursor-pointer select-none ${
                     loading || !problem.trim()
-                      ? "bg-[#050A14]/50 border-[#1A3A5C]/40 text-[#3D6478]"
-                      : "bg-[#0F1E35] text-[#2DD4BF] border-[#2DD4BF]/35 hover:border-[#2DD4BF]/75 shadow-[0_0_15px_rgba(45,212,191,0.1)] active:scale-98"
+                      ? "bg-apricot-secondary border-apricot-border text-apricot-text-dim/50 cursor-not-allowed"
+                      : "bg-apricot-card text-apricot-accent border-apricot-accent hover:bg-apricot-accent hover:text-apricot-card shadow-sm active:scale-98"
                   }`}
                 >
                   {loading ? (
                     <>
-                      <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#2DD4BF]" />
-                      <span>Synthesizing Topology...</span>
+                      <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                      <span>Compiling System Graph...</span>
                     </>
                   ) : (
                     <>
-                      <Sparkles className="w-3.5 h-3.5 text-[#2DD4BF]" />
+                      <Sparkles className="w-3.5 h-3.5" />
                       <span>Synthesize System Topology</span>
                     </>
                   )}
@@ -341,19 +334,19 @@ export default function AISynthesisLab() {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
-              className="xl:col-span-12 bg-[#050A14] border border-[#2DD4BF]/35 rounded-xl p-8 min-h-[460px] flex flex-col justify-between text-left font-mono"
+              className="xl:col-span-12 bg-[#2B221D] border border-apricot-accent/40 rounded p-8 min-h-[460px] flex flex-col justify-between text-left font-mono text-apricot-bg"
             >
               <div className="space-y-4">
                 {/* Header indicators */}
-                <div className="flex items-center justify-between text-[10px] text-[#3D6478] border-b border-[#1A3A5C]/25 pb-4">
-                  <span className="flex items-center gap-1.5 font-bold">
-                    <span className="w-2 h-2 rounded-full bg-[#2DD4BF] animate-ping" />
-                    CO-PILOT COMPILING MODULE
+                <div className="flex items-center justify-between text-[10px] text-apricot-secondary/40 border-b border-apricot-secondary/10 pb-4">
+                  <span className="flex items-center gap-1.5 font-bold text-apricot-secondary">
+                    <span className="w-2 h-2 rounded-full bg-apricot-accent animate-ping" />
+                    CO-PILOT INTENT PARSING COMPILER
                   </span>
-                  <span>TEL_LOG_ACTIVE // ID: 0xFF23</span>
+                  <span>TEL_LOG_ACTIVE // ID: 0x99FF</span>
                 </div>
 
-                <div className="text-[12px] text-[#E8F4FD] space-y-3 pt-4">
+                <div className="text-[12px] space-y-3 pt-4">
                   {loadingSteps.map((step, idx) => {
                     const isDone = loadStep > idx;
                     const isActive = loadStep === idx;
@@ -362,7 +355,7 @@ export default function AISynthesisLab() {
                       <div 
                         key={idx} 
                         className={`flex items-start gap-3 transition-opacity duration-300 ${
-                          isDone ? "text-[#7BA7BC] opacity-55" : isActive ? "text-[#2DD4BF] font-extrabold" : "text-[#3D6478]"
+                          isDone ? "text-apricot-text-dim opacity-55" : isActive ? "text-apricot-accent font-bold" : "text-apricot-text-muted"
                         }`}
                       >
                         <span className="shrink-0">{isDone ? "✔" : isActive ? "➔" : "▪"}</span>
@@ -374,10 +367,10 @@ export default function AISynthesisLab() {
               </div>
 
               {/* Flow loader graphics */}
-              <div className="w-full max-w-sm mt-8 border border-[#1A3A5C]/45 bg-[#0A1628]/45 p-4 rounded-lg flex items-center gap-4">
-                <RefreshCw className="w-5 h-5 text-[#2DD4BF] animate-spin" />
-                <span className="text-[11px] text-[#7BA7BC] leading-relaxed">
-                  Analyzing database models, reentrancy guards, consensus envelopes, and Stripe-standard compliance paths. Please wait...
+              <div className="w-full max-w-sm mt-8 border border-apricot-border/10 bg-apricot-text/30 p-4 rounded flex items-center gap-4">
+                <RefreshCw className="w-5 h-5 text-apricot-accent animate-spin" />
+                <span className="text-[11px] text-apricot-secondary/80 leading-relaxed">
+                  Evaluating relational tables, idempotency queues, cryptographic keys, and peer settlement rails...
                 </span>
               </div>
             </motion.div>
@@ -396,63 +389,60 @@ export default function AISynthesisLab() {
               <div className="lg:col-span-8 flex flex-col gap-8">
                 
                 {/* Evocative Header Box */}
-                <div className="glass-panel p-6 bg-[#0F1E35]/15 border border-[#1A3A5C]/45 rounded-xl text-left">
+                <div className="premium-card p-6 bg-apricot-card border border-apricot-border rounded text-left">
                   <div className="flex items-center gap-2 mb-3">
-                    <span className="font-mono text-[9px] text-[#4A9EBF] tracking-wider font-bold">
-                      [ SYNTHESIZED SYSTEM METRIC ]
+                    <span className="font-mono text-[9px] text-apricot-accent tracking-widest font-bold">
+                      [ COMPILED SYSTEM TOPOLOGY REGISTRY ]
                     </span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#2DD4BF] animate-pulse" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-apricot-accent" />
                   </div>
-                  <h2 className="font-syne font-extrabold text-3xl text-[#E8F4FD] uppercase tracking-tight">
+                  <h2 className="font-serif italic font-medium text-lg sm:text-2xl text-apricot-text leading-tight">
                     {systemData.title}
                   </h2>
-                  <p className="font-sans text-[#2DD4BF] text-xs font-bold uppercase tracking-wider mt-1.5">
+                  <p className="font-sans text-apricot-accent text-xs font-bold uppercase tracking-wider mt-1.5">
                     ➔ {systemData.tagline}
                   </p>
                   
-                  <p className="font-sans text-[#7BA7BC] text-xs sm:text-sm mt-4 leading-relaxed border-t border-[#1A3A5C]/25 pt-4">
+                  <p className="font-sans text-apricot-text-muted text-xs sm:text-sm mt-4 border-t border-apricot-border pt-4 leading-relaxed">
                     {systemData.overview}
                   </p>
                 </div>
 
                 {/* SVG Vector Topology Graph */}
-                <div className="glass-panel bg-[#050A14] border border-[#1A3A5C]/55 rounded-xl p-6 flex flex-col justify-between min-h-[380px] relative overflow-hidden">
+                <div className="premium-card bg-apricot-card border border-apricot-border rounded p-6 flex flex-col justify-between min-h-[380px] relative overflow-hidden">
                   
-                  {/* Style for dynamic moving flows */}
                   <style>{`
                     @keyframes pathLaser {
                       0% { stroke-dashoffset: 40; }
                       100% { stroke-dashoffset: 0; }
                     }
                     .svg-signal-path {
-                      stroke: #2DD4BF;
-                      stroke-width: 1.8;
+                      stroke: #C04F83;
+                      stroke-width: 1.5;
                       stroke-dasharray: 6, 6;
                       animation: pathLaser 4s linear infinite;
-                      filter: drop-shadow(0 0 4px rgba(45, 212, 191, 0.4));
                     }
                     .svg-signal-path-dim {
-                      stroke: rgba(26, 58, 92, 0.22);
-                      stroke-width: 1.2;
+                      stroke: #E6D8CA;
+                      stroke-width: 1;
                     }
                   `}</style>
 
-                  <div className="flex items-center justify-between font-mono text-[9px] text-[#3D6478] border-b border-[#1A3A5C]/20 pb-3 mb-4 select-none">
-                    <span className="flex items-center gap-1">
-                      <span className="w-1.5 h-1.5 bg-[#2DD4BF] rounded-full inline-block" />
-                      SYSTEM ARCHITECTURE VECTOR TOPOLOGY
+                  <div className="flex items-center justify-between font-mono text-[9px] text-apricot-text-dim border-b border-apricot-border pb-3 mb-4 select-none">
+                    <span className="flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 bg-apricot-accent rounded-full inline-block" />
+                      INTELLIGENCE TOPOLOGY ARCHITECTURE MAP
                     </span>
-                    <span>ACTIVE GRAPH NODES: {systemData.components.length}</span>
+                    <span>VERIFIED GRAPH NODES: {systemData.components.length}</span>
                   </div>
 
-                  <div className="relative w-full flex-grow h-[220px] flex items-center justify-center">
+                  <div className="relative w-full flex-grow h-[220px] flex items-center justify-center select-none">
                     
                     {/* SVG Connections and Lines Overlay */}
-                    <svg className="absolute inset-0 w-full h-full text-[#4A9EBF]" viewBox="0 0 460 220" preserveAspectRatio="none">
+                    <svg className="absolute inset-0 w-full h-full text-apricot-accent" viewBox="0 0 460 220" preserveAspectRatio="none">
                       {systemData.components.map((_, idx) => {
                         if (idx === systemData.components.length - 1) return null;
                         
-                        // Dynamic calculation
                         const coordFrom = getNodeCoordinates(idx, systemData.components.length);
                         const coordTo = getNodeCoordinates(idx + 1, systemData.components.length);
                         
@@ -478,7 +468,7 @@ export default function AISynthesisLab() {
                         <div
                           key={idx}
                           onClick={() => setSelectedComponentIdx(idx)}
-                          className={`absolute flex flex-col items-center justify-center cursor-pointer transition-all duration-300 z-10`}
+                          className={`absolute flex flex-col items-center justify-center cursor-pointer z-10`}
                           style={{
                             left: `${(coord.x / 460) * 100}%`,
                             top: `${(coord.y / 220) * 100}%`,
@@ -489,15 +479,15 @@ export default function AISynthesisLab() {
                             whileHover={{ scale: 1.1 }}
                             className={`w-9 h-9 rounded-full flex items-center justify-center border transition-all duration-300 ${
                               isSelected 
-                                ? "bg-[#0F1E35] border-[#2DD4BF] text-[#2DD4BF] shadow-[0_0_12px_rgba(45,212,191,0.35)]" 
-                                : "bg-[#050A14] border-[#1A3A5C]/80 text-[#4A9EBF] hover:border-[#4A9EBF]/60"
+                                ? "bg-apricot-secondary border-apricot-accent text-apricot-accent shadow-sm" 
+                                : "bg-apricot-card border-apricot-border text-apricot-text-muted hover:border-apricot-accent/60"
                             }`}
                           >
                             <span className="font-mono text-xs font-bold">{idx + 1}</span>
                           </motion.div>
                           
-                          <span className={`font-mono text-[9px] mt-1.5 uppercase tracking-wider font-bold p-1 bg-[#050A14]/90 rounded border border-[#1A3A5C]/20 whitespace-nowrap max-w-[110px] truncate ${
-                            isSelected ? "text-[#2DD4BF]" : "text-[#7BA7BC]"
+                          <span className={`font-mono text-[8px] mt-1.5 uppercase font-bold p-1 px-1.5 bg-[#FFFDF9] rounded border border-apricot-border whitespace-nowrap max-w-[110px] truncate ${
+                            isSelected ? "text-apricot-accent" : "text-apricot-text-dim"
                           }`}>
                             {c.name}
                           </span>
@@ -507,21 +497,21 @@ export default function AISynthesisLab() {
 
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-[#1A3A5C]/20 font-mono text-[8px] text-[#3D6478] text-center uppercase tracking-widest">
-                    ⚡ CLICK ANY NUMERICAL GRID NODE TO VERIFY ITS COMPONENT SPECIFICATION SHEETS
+                  <div className="mt-4 pt-3 border-t border-apricot-border font-mono text-[8px] text-apricot-text-dim text-center uppercase tracking-widest select-none">
+                    ⚡ SELECT ANY INTEGRITY NODE TO INSPECT SECURE MODULE INFORMATION IN DETAIL
                   </div>
 
                 </div>
 
                 {/* Secure Compliance & Risk Mitigation Section */}
-                <div className="glass-panel p-6 bg-[#0F1E35]/10 border border-[#1A3A5C]/35 rounded-xl text-left">
-                  <div className="flex items-center gap-2 mb-4">
-                    <ShieldAlert className="w-4.5 h-4.5 text-[#ef4444]" />
-                    <span className="font-mono text-[10px] text-[#2DD4BF] tracking-wider uppercase font-extrabold">
-                      RISK MITIGATION & COMPLIANCE CONTROLS // STRIPE AUDITING
+                <div className="premium-card p-6 bg-apricot-card border border-apricot-border rounded text-left">
+                  <div className="flex items-center gap-2 mb-4 select-none">
+                    <ShieldAlert className="w-4.5 h-4.5 text-apricot-accent" />
+                    <span className="font-mono text-[9px] text-apricot-accent tracking-widest uppercase font-extrabold">
+                      RISK CONTROLS & COMPLIANCE BOUNDARIES
                     </span>
                   </div>
-                  <p className="font-sans text-xs sm:text-[13px] text-[#7BA7BC] leading-relaxed">
+                  <p className="font-sans text-xs sm:text-[13px] text-apricot-text-muted leading-relaxed">
                     {systemData.riskMitigation}
                   </p>
                 </div>
@@ -532,36 +522,36 @@ export default function AISynthesisLab() {
               <div className="lg:col-span-4 flex flex-col gap-6 justify-between h-full">
                 
                 {/* Segment component specification details */}
-                <div className="glass-panel bg-[#0F1E35]/25 border border-[#1A3A5C]/45 rounded-xl p-6 text-left h-full flex flex-col justify-between">
+                <div className="premium-card bg-apricot-card border border-apricot-border rounded p-6 text-left h-full flex flex-col justify-between">
                   
                   <div>
-                    <div className="border-b border-[#1A3A5C]/25 pb-3 mb-4 font-mono text-[9px] text-[#3D6478] flex justify-between uppercase select-none">
-                      <span>COMPONENT SPECS FILE</span>
-                      <span>NODE: 0{selectedComponentIdx + 1}</span>
+                    <div className="border-b border-apricot-border pb-3 mb-4 font-mono text-[9px] text-apricot-text-dim flex justify-between uppercase select-none">
+                      <span>SPECIFICATION LOG</span>
+                      <span>NODE REQ: 0{selectedComponentIdx + 1}</span>
                     </div>
 
-                    <div className="flex items-center gap-2.5 bg-[#050A14] border border-[#1A3A5C]/60 p-3 rounded-lg mb-5">
-                      <div className="p-2 bg-[#0F1E35] border border-[#2DD4BF]/40 rounded text-[#2DD4BF]">
+                    <div className="flex items-center gap-2.5 bg-apricot-secondary border border-apricot-border p-3 rounded mb-5 select-none">
+                      <div className="p-2 bg-apricot-card border border-apricot-border rounded text-apricot-accent">
                         <Cpu className="w-4 h-4" />
                       </div>
                       <div className="truncate">
-                        <h4 className="font-syne font-extrabold text-[13px] text-[#E8F4FD] uppercase tracking-wide truncate">
+                        <h4 className="font-sans font-bold text-[12px] text-apricot-text uppercase tracking-wide truncate">
                           {systemData.components[selectedComponentIdx]?.name}
                         </h4>
-                        <span className="font-mono text-[8px] text-[#4A9EBF] uppercase tracking-wider block">
+                        <span className="font-mono text-[8px] text-apricot-accent uppercase tracking-wider block font-semibold">
                           {systemData.components[selectedComponentIdx]?.category}
                         </span>
                       </div>
                     </div>
 
                     <div>
-                      <span className="font-mono text-[9px] text-[#3D6478] uppercase font-bold block mb-2.5">
-                        [ SPECIFICATION BENCHMARKS ]
+                      <span className="font-mono text-[9px] text-apricot-text-dim uppercase font-bold block mb-2.5 select-none">
+                        [ COMPLIANT SPECS INVENTORY ]
                       </span>
                       <ul className="space-y-3 pr-1">
                         {systemData.components[selectedComponentIdx]?.specs.map((spec, index) => (
-                          <li key={index} className="font-sans text-[11px] text-[#7BA7BC] leading-relaxed flex items-start gap-1.5">
-                            <span className="text-[#2DD4BF] font-bold mt-0.5 shrink-0">▪</span>
+                          <li key={index} className="font-sans text-[11px] text-apricot-text-muted leading-relaxed flex items-start gap-1.5">
+                            <span className="text-apricot-accent font-bold mt-0.5 shrink-0">▪</span>
                             <span className="shrink-1">{spec}</span>
                           </li>
                         ))}
@@ -569,16 +559,16 @@ export default function AISynthesisLab() {
                     </div>
                   </div>
 
-                  <div className="mt-8 pt-4 border-t border-[#1A3A5C]/25 space-y-2">
-                    <div className="flex items-center justify-between font-mono text-[9px] text-[#7BA7BC]">
-                      <span className="text-[#3D6478]">LATENCY:</span>
-                      <span className="p-0.5 bg-[#2DD4BF]/5 border border-[#2DD4BF]/20 rounded text-[#2DD4BF] font-extrabold">
+                  <div className="mt-8 pt-4 border-t border-apricot-border space-y-2 select-none">
+                    <div className="flex items-center justify-between font-mono text-[9px] text-apricot-text-muted">
+                      <span>LATENCY PROFILE:</span>
+                      <span className="p-0.5 px-1.5 bg-apricot-accent/5 border border-apricot-accent/20 rounded text-apricot-accent font-bold">
                         {systemData.components[selectedComponentIdx]?.latency}
                       </span>
                     </div>
-                    <div className="flex items-center justify-between font-mono text-[9px] text-[#7BA7BC]">
-                      <span className="text-[#3D6478]">PROTOCOL:</span>
-                      <span className="font-bold text-[#E8F4FD]">
+                    <div className="flex items-center justify-between font-mono text-[9px] text-apricot-text-muted">
+                      <span>WIRE PROTOCOL:</span>
+                      <span className="font-bold text-apricot-text uppercase">
                         {systemData.components[selectedComponentIdx]?.protocol}
                       </span>
                     </div>
@@ -587,34 +577,34 @@ export default function AISynthesisLab() {
                 </div>
 
                 {/* Dynamic Fiduciary Stablecoin Clearing Rail diagram */}
-                <div className="glass-panel p-6 bg-[#050A14]/90 border border-[#1A3A5C]/45 rounded-xl text-left h-full flex flex-col justify-between">
+                <div className="premium-card p-6 bg-apricot-secondary/40 border border-apricot-border rounded text-left h-full flex flex-col justify-between">
                   
                   <div>
-                    <div className="flex items-center justify-between pb-3.5 border-b border-[#1A3A5C]/25 mb-4 select-none">
-                      <span className="font-mono text-[10px] text-[#2DD4BF] font-extrabold uppercase tracking-wide flex items-center gap-1.5">
-                        <DollarSign className="w-4 h-4 text-[#2DD4BF]" />
-                        FIDUCIARY STABLECOIN CLEARING RAIL
+                    <div className="flex items-center justify-between pb-3.5 border-b border-apricot-border mb-4 select-none">
+                      <span className="font-mono text-[10px] text-apricot-accent font-extrabold uppercase tracking-wide flex items-center gap-1.5">
+                        <DollarSign className="w-4 h-4 text-apricot-accent" />
+                        FIDUCIARY TRANSACTION PIPELINE
                       </span>
                     </div>
 
-                    <div className="bg-[#02060F] border border-[#1A3A5C]/60 rounded-lg p-3.5 flex items-center justify-between gap-2.5 font-mono text-[9px] text-[#7BA7BC] mb-4">
-                      <div className="flex flex-col items-center gap-1 shrink-0 p-1 bg-[#0F1E35] rounded border border-[#1A3A5C]/40">
-                        <span className="text-[#2DD4BF] font-bold">PLAID</span>
-                        <span>CHECK</span>
+                    <div className="bg-apricot-card border border-apricot-border rounded p-3 flex items-center justify-between gap-1.5 font-mono text-[8px] text-apricot-text-muted mb-4 select-none">
+                      <div className="flex flex-col items-center gap-0.5 shrink-0 p-1 px-1.5 bg-apricot-secondary rounded border border-apricot-border">
+                        <span className="text-apricot-accent font-bold">PLAID</span>
+                        <span>LINK</span>
                       </div>
-                      <span className="text-emerald-400">➔ ACH ➔</span>
-                      <div className="flex flex-col items-center gap-1 shrink-0 p-1 bg-[#0F1E35] rounded border border-[#2DD4BF]/30">
-                        <span className="text-[#2DD4BF] font-bold">CIRCLE</span>
-                        <span>USD MINT</span>
+                      <span className="text-emerald-700 font-semibold shrink-0">➔ ACH ➔</span>
+                      <div className="flex flex-col items-center gap-0.5 shrink-0 p-1 px-1.5 bg-apricot-secondary rounded border border-apricot-accent/20">
+                        <span className="text-apricot-accent font-bold">CIRCLE</span>
+                        <span>MINT</span>
                       </div>
-                      <span className="text-emerald-400">➔ USDC ➔</span>
-                      <div className="flex flex-col items-center gap-1 shrink-0 p-1 bg-[#0F1E35] rounded border border-[#1A3A5C]/40">
-                        <span className="text-[#4A9EBF] font-bold">LEDGER</span>
-                        <span>FIN CONTRACT</span>
+                      <span className="text-emerald-700 font-semibold shrink-0">➔ USDC ➔</span>
+                      <div className="flex flex-col items-center gap-0.5 shrink-0 p-1 px-1.5 bg-apricot-secondary rounded border border-apricot-border">
+                        <span className="text-apricot-text font-bold">LEDGER</span>
+                        <span>FINALITY</span>
                       </div>
                     </div>
 
-                    <p className="font-sans text-xs text-[#7BA7BC] leading-relaxed">
+                    <p className="font-sans text-xs text-apricot-text-muted leading-relaxed">
                       {systemData.fiduciaryPath}
                     </p>
                   </div>

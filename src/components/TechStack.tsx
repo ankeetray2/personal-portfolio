@@ -20,8 +20,34 @@ import {
   CornerDownRight, 
   CheckCircle2,
   Sliders,
-  Sparkles
+  Sparkles,
+  Terminal
 } from "lucide-react";
+
+// Web Audio API custom computer-sound chimer for terminal simulation feedback
+function playAudioTick(frequency: number, type: OscillatorType = "sine", duration: number = 0.08) {
+  try {
+    const AudioCtxClass = window.AudioContext || (window as any).webkitAudioContext;
+    if (!AudioCtxClass) return;
+    const ctx = new AudioCtxClass();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    
+    osc.type = type;
+    osc.frequency.setValueAtTime(frequency, ctx.currentTime);
+    
+    // Smooth elegant, highly comfortable low hardware-feedback tone
+    gain.gain.setValueAtTime(0.006, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.00001, ctx.currentTime + duration);
+    
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + duration);
+  } catch (e) {
+    // Fail silently when browser security controls prevent audio context instantiation before user interaction
+  }
+}
 
 // Definitions of the 8 core technologies mapped
 interface TechNode {
@@ -119,6 +145,46 @@ export default function TechStack() {
   const [activeTech, setActiveTech] = useState<string | null>("Python");
   const [activeProj, setActiveProj] = useState<string | null>(null);
 
+  // High-fidelity active sweeps testing states
+  const [isTesting, setIsTesting] = useState(false);
+  const [consoleLogs, setConsoleLogs] = useState<string[]>([]);
+
+  // Sound sweep sequences and logging
+  const runTelemetrySweep = () => {
+    if (isTesting) return;
+    setIsTesting(true);
+    setConsoleLogs(["➔ INITIATING PIPELINE SWEEP CONSOLE ROUTE..."]);
+    
+    // Play warm electronic initial activation sweep chimes
+    playAudioTick(240, "sine", 0.08);
+
+    const activeNodeName = activeTech 
+      ? TECH_NODES.find(t => t.id === activeTech)?.name || "" 
+      : PROJECTS.find(p => p.id === activeProj)?.name || "";
+
+    const diagnosticSteps = [
+      `➔ ACCESS PORT 3000 CONSOLE HANDSHAKE ESTABLISHED`,
+      `➔ VERIFYING COMPRESSION FORMAT: GOB / BSON BUFFER`,
+      `➔ DISPATCHING SIMULATED PACKETS ALONG TOPOLOGY CURVES`,
+      `➔ BOUND NODE COMMITS: ${activeNodeName || "UNIVERSAL"} DISCONNECTED FAULT: 0`,
+      `➔ REDIS IDEMPOTENCY LOCK ACQUIRED IN 0.35ms`,
+      `➔ SUCCESS: SYSTEM TOPOLOGY SECURE & VERIFIED`
+    ];
+
+    diagnosticSteps.forEach((logMessage, idx) => {
+      setTimeout(() => {
+        setConsoleLogs(prev => [...prev, logMessage]);
+        // Trigger classy digital micro telemetry beep progression
+        const freqStep = 320 + (idx * 120);
+        playAudioTick(freqStep, "sine", 0.05);
+      }, (idx + 1) * 350);
+    });
+
+    setTimeout(() => {
+      setIsTesting(false);
+    }, (diagnosticSteps.length + 1) * 350);
+  };
+
   // Trigger smooth scrolling to targeted layout elements
   function handleScrollToSection(id: string) {
     const sectionElement = document.getElementById(id);
@@ -185,78 +251,100 @@ export default function TechStack() {
   return (
     <section
       id="stack"
-      className="bg-[#0A1628] py-24 relative overflow-hidden border-b border-[#1A3A5C]/25"
+      className="bg-apricot-bg py-24 relative overflow-hidden border-b border-apricot-border"
     >
-      {/* Background aesthetics */}
-      <div className="absolute inset-0 bg-[radial-gradient(#4A9EBF03_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none"></div>
+      <div className="absolute inset-0 bg-[radial-gradient(rgba(192,79,131,0.01)_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none"></div>
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         
         {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-16">
-          <span className="font-mono text-[11px] font-bold text-[#4A9EBF] tracking-[0.25em] uppercase">
-            // COMPILED ECOSYSTEM & INTERCONNECTS
+        <div className="flex flex-col items-center text-center mb-16 select-none">
+          <span className="font-mono text-[10px] font-bold text-apricot-accent tracking-[0.25em] uppercase">
+            [ INFRASTRUCTURE INTEGRITY INTERGON ENGINE ]
           </span>
-          <h2 className="font-syne font-extrabold text-[#E8F4FD] text-3xl sm:text-4xl mt-3">
-            The Tools of Precision.
+          <h2 
+            className="font-serif italic font-medium text-apricot-text mt-3"
+            style={{ fontSize: "clamp(28px, 5vw, 48px)", lineHeight: "1.15" }}
+          >
+            Ecosystem Pipeline Interconnects
           </h2>
-          <p className="font-sans text-xs sm:text-sm text-[#7BA7BC] mt-2 max-w-lg">
-            Interact with the telemetry graph below to verify exactly how key platforms feed specific system implementations.
+          <p className="font-sans text-xs sm:text-sm text-apricot-text-muted mt-2 max-w-lg leading-relaxed">
+            Interact with the topological canvas below to verify how languages, APIs, and caching databases feed concrete technical platforms.
           </p>
         </div>
 
         {/* 1. INTERACTIVE SYSTEM CONNECTION NODES MAP */}
         <div className="mb-24">
           
-          <div className="flex items-center gap-2 mb-6">
-            <Sliders className="w-4.5 h-4.5 text-[#2DD4BF] animate-pulse" />
-            <span className="font-mono text-[11px] font-bold text-[#4A9EBF] tracking-wider uppercase">
-              INTERACTIVE SYSTEMS GRAPH // BI-DIRECTIONAL SIGNAL CONSOLE
+          <div className="flex items-center gap-2 mb-6 select-none">
+            <Sliders className="w-4.5 h-4.5 text-apricot-accent" />
+            <span className="font-mono text-[10px] font-bold text-apricot-text-dim tracking-wider uppercase">
+              TOPOLOGICAL DATA ROUTING GRAPH // REAL-TIME SYSTEM TRACES
             </span>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             
-            {/* SVG Interactive Map Column (8 Columns) - Shown on MD and up */}
-            <div className="lg:col-span-8 bg-[#050A14] border border-[#1A3A5C]/45 rounded-xl p-6 relative overflow-hidden flex flex-col justify-between min-h-[580px]">
+            {/* SVG Interactive Map Column (8 Columns) */}
+            <div className="lg:col-span-8 bg-apricot-card border border-apricot-border rounded p-6 relative overflow-hidden flex flex-col justify-between min-h-[580px]">
               
-              {/* Internal embedded CSS for rendering flowing laser flows */}
+              {/* Custom Laser Flow Keyframes & Path Styling */}
               <style>{`
-                @keyframes signalPacket {
+                @keyframes signalPacketFlow {
                   0% { stroke-dashoffset: 40; }
                   100% { stroke-dashoffset: 0; }
                 }
-                .flow-active {
-                  stroke: #2DD4BF;
-                  stroke-width: 2.2;
-                  stroke-dasharray: 8, 8;
-                  animation: signalPacket 3s linear infinite;
-                  filter: drop-shadow(0 0 5px rgba(45, 212, 191, 0.45));
+                .laser-active {
+                  stroke: #B8436E;
+                  stroke-width: 2;
+                  stroke-dasharray: 6, 6;
+                  animation: signalPacketFlow 2s linear infinite;
+                  filter: drop-shadow(0 0 2px rgba(184, 67, 110, 0.15));
                 }
-                .flow-dim {
-                  stroke: rgba(26, 58, 92, 0.2);
+                .laser-dim {
+                  stroke: #E0D0BE;
                   stroke-width: 1;
                   transition: stroke 0.4s ease;
                 }
-                .flow-highlighted {
-                  stroke: rgba(74, 158, 191, 0.4);
-                  stroke-width: 1.5;
-                  stroke-dasharray: 5, 5;
+                .laser-highlighted {
+                  stroke: rgba(184, 67, 110, 0.25);
+                  stroke-width: 1.2;
+                  stroke-dasharray: 4, 4;
+                }
+                @keyframes packetTravel {
+                  0% {
+                    offset-distance: 0%;
+                    opacity: 0;
+                  }
+                  10% {
+                    opacity: 1;
+                  }
+                  95% {
+                    opacity: 1;
+                  }
+                  100% {
+                    offset-distance: 100%;
+                    opacity: 0;
+                  }
+                }
+                .packet-dot {
+                  offset-rotate: auto;
+                  filter: drop-shadow(0px 0px 1px #B8436E);
                 }
               `}</style>
 
               {/* Header guides inside graph */}
-              <div className="flex items-center justify-between font-mono text-[10px] text-[#3D6478] border-b border-[#1A3A5C]/25 pb-3 mb-6 relative z-10 select-none">
+              <div className="flex items-center justify-between font-mono text-[9px] text-apricot-text-dim border-b border-apricot-border pb-3 mb-6 relative z-10 select-none">
                 <span className="flex items-center gap-1.5 min-w-[120px]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#4A9EBF]"></span>
-                  CORE LANGUAGES & TOOLS
+                  <span className="w-1.5 h-1.5 rounded-full bg-apricot-text-dim"></span>
+                  CORE INTERPRETERS & TOOLS
                 </span>
-                <span className="text-center font-bold tracking-widest text-[#2DD4BF]/80">
-                  ⚡ INTERACTIVE VECTOR MATRIX
+                <span className="text-center font-bold tracking-widest text-apricot-accent">
+                  TOPOLOGY COUPLINGS
                 </span>
                 <span className="flex items-center gap-1.5 justify-end min-w-[120px] text-right">
-                  REGULATED SYSTEMS & PROJECTS
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#2DD4BF]"></span>
+                  RECONCILED PLATFORMS
+                  <span className="w-1.5 h-1.5 rounded-full bg-apricot-accent"></span>
                 </span>
               </div>
 
@@ -268,7 +356,11 @@ export default function TechStack() {
                   {TECH_NODES.map((tech) => {
                     const isSelected = activeTech === tech.id;
                     const isConnected = connectedTechs.includes(tech.id);
-                    const activeState = isSelected ? "border-[#2DD4BF] bg-[#2DD4BF]/5 text-[#E8F4FD]" : isConnected ? "border-[#4A9EBF]/60 bg-[#4A9EBF]/5 text-[#E8F4FD]" : "border-[#1A3A5C]/40 hover:border-[#4A9EBF]/30 text-[#7BA7BC]";
+                    const activeState = isSelected 
+                      ? "border-apricot-accent bg-apricot-accent/5 text-apricot-text" 
+                      : isConnected 
+                      ? "border-apricot-accent/50 bg-apricot-accent/2 text-apricot-text" 
+                      : "border-apricot-border hover:border-apricot-accent text-apricot-text-muted";
 
                     return (
                       <button
@@ -277,25 +369,24 @@ export default function TechStack() {
                           setActiveTech(tech.id);
                           setActiveProj(null);
                         }}
-                        className={`w-full glass-panel border px-3 py-2.5 rounded-lg flex items-center gap-2.5 transition-all duration-300 text-left outline-none cursor-pointer focus:ring-1 focus:ring-[#2DD4BF] group relative ${activeState}`}
+                        className={`w-full premium-card border px-3 py-2.5 rounded flex items-center gap-2.5 transition-all duration-300 text-left outline-none cursor-pointer group relative ${activeState}`}
                       >
-                        {/* Selector Glow absolute */}
                         {isSelected && (
-                          <span className="absolute -left-1.5 top-1/2 -translate-y-1/2 w-3 h-3 bg-[#2DD4BF] rounded-full blur-[4px]"></span>
+                          <span className="absolute -left-1.5 top-1/2 -translate-y-1/2 w-2.5 h-2.5 bg-apricot-accent rounded-full"></span>
                         )}
-                        <div className={`p-1.5 rounded bg-[#050A14] border shrink-0 transition-colors ${isSelected ? "border-[#2DD4BF]/40 text-[#2DD4BF]" : "border-[#1A3A5C] text-[#4A9EBF] group-hover:text-[#2DD4BF]"}`}>
+                        <div className={`p-1.5 rounded bg-apricot-secondary border shrink-0 transition-colors ${isSelected ? "border-apricot-accent/40 text-apricot-accent" : "border-apricot-border text-apricot-text-muted group-hover:text-apricot-accent"}`}>
                           {getTechIcon(tech.id, "w-4 h-4")}
                         </div>
                         <div className="truncate">
-                          <h4 className="font-syne font-bold text-xs uppercase tracking-wide truncate">{tech.name}</h4>
-                          <span className="font-mono text-[8px] text-[#3D6478] uppercase truncate block">{tech.category}</span>
+                          <h4 className="font-sans font-bold text-xs uppercase tracking-wide truncate">{tech.name}</h4>
+                          <span className="font-mono text-[8.5px] text-apricot-text-dim uppercase truncate block">{tech.category}</span>
                         </div>
                       </button>
                     );
                   })}
                 </div>
 
-                {/* SVG Connecting Overlay Canvas (Visible on MD and up) */}
+                {/* SVG Connecting Overlay Canvas */}
                 <div className="hidden md:block absolute inset-0 pointer-events-none select-none z-0">
                   <svg className="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
                     {CONNECTIONS.map((conn, idx) => {
@@ -304,11 +395,10 @@ export default function TechStack() {
 
                       if (techIdx === -1 || projIdx === -1) return null;
 
-                      // Derive Y node percentages of vertical coordinate spans
+                      // Derive Y node percentages
                       const totalTech = TECH_NODES.length;
                       const totalProj = PROJECTS.length;
 
-                      // Space Y coordinates centered on container
                       const yTech = (techIdx * (90 / (totalTech - 1)) + 5); 
                       const yProj = (projIdx * (90 / (totalProj - 1)) + 5);
 
@@ -316,23 +406,34 @@ export default function TechStack() {
                       const isTechSelected = activeTech === conn.tech;
                       const isProjSelected = activeProj === conn.project;
                       const isConnectionActive = isTechSelected || isProjSelected;
-                      const isDirectSelectedLine = isTechSelected && isProjSelected; // if both are active
 
-                      let lineClass = "flow-dim";
+                      let lineClass = "laser-dim";
                       if (isConnectionActive) {
-                        lineClass = "flow-active";
+                        lineClass = "laser-active";
                       } else if (activeTech === null && activeProj === null) {
-                        lineClass = "flow-highlighted";
+                        lineClass = "laser-highlighted";
                       }
 
-                      // Cubic Bezier Curvature Calculation
                       return (
-                        <path
-                          key={idx}
-                          d={`M 32 ${yTech} C 48 ${yTech}, 52 ${yProj}, 68 ${yProj}`}
-                          fill="none"
-                          className={lineClass}
-                        />
+                        <g key={idx}>
+                          <path
+                            d={`M 32 ${yTech} C 48 ${yTech}, 52 ${yProj}, 68 ${yProj}`}
+                            fill="none"
+                            className={lineClass}
+                          />
+                          {isTesting && (isConnectionActive || (activeTech === null && activeProj === null)) && (
+                            <circle
+                              r="0.8"
+                              fill="#B8436E"
+                              className="packet-dot"
+                              style={{
+                                offsetPath: `path('M 32 ${yTech} C 48 ${yTech}, 52 ${yProj}, 68 ${yProj}')`,
+                                animation: "packetTravel 1.6s infinite linear",
+                                animationDelay: `${(idx * 0.12) % 1.2}s`
+                              }}
+                            />
+                          )}
+                        </g>
                       );
                     })}
                   </svg>
@@ -346,7 +447,11 @@ export default function TechStack() {
                   {PROJECTS.map((proj) => {
                     const isSelected = activeProj === proj.id;
                     const isConnected = connectedProjects.includes(proj.id);
-                    const activeState = isSelected ? "border-[#2DD4BF] bg-[#2DD4BF]/5 text-[#E8F4FD]" : isConnected ? "border-[#4A9EBF]/60 bg-[#4A9EBF]/5 text-[#E8F4FD]" : "border-[#1A3A5C]/40 hover:border-[#4A9EBF]/30 text-[#7BA7BC]";
+                    const activeState = isSelected 
+                      ? "border-apricot-accent bg-apricot-accent/5 text-apricot-text" 
+                      : isConnected 
+                      ? "border-apricot-accent/50 bg-apricot-accent/2 text-apricot-text" 
+                      : "border-apricot-border hover:border-apricot-accent text-apricot-text-muted";
 
                     return (
                       <button
@@ -355,23 +460,23 @@ export default function TechStack() {
                           setActiveProj(proj.id);
                           setActiveTech(null);
                         }}
-                        className={`w-full glass-panel border px-3 py-2.5 rounded-lg flex items-center justify-between transition-all duration-300 text-left outline-none cursor-pointer focus:ring-1 focus:ring-[#2DD4BF] group relative ${activeState}`}
+                        className={`w-full premium-card border px-3 py-2.5 rounded flex items-center justify-between transition-all duration-300 text-left outline-none cursor-pointer group relative ${activeState}`}
                       >
                         <div className="flex items-center gap-2.5 max-w-[85%]">
-                          <div className={`p-1.5 rounded bg-[#050A14] border shrink-0 transition-colors ${isSelected ? "border-[#2DD4BF]/40 text-[#2DD4BF]" : "border-[#1A3A5C] text-[#4A9EBF] group-hover:text-[#2DD4BF]"}`}>
+                          <div className={`p-1.5 rounded bg-apricot-secondary border shrink-0 transition-colors ${isSelected ? "border-apricot-accent/40 text-apricot-accent" : "border-apricot-border text-apricot-text-muted group-hover:text-apricot-accent"}`}>
                             {getProjectIcon(proj.id, "w-4 h-4")}
                           </div>
                           <div className="truncate">
-                            <h4 className="font-syne font-extrabold text-xs uppercase tracking-wide truncate">{proj.name}</h4>
-                            <span className="font-mono text-[8px] text-[#3D6478] uppercase truncate block">{proj.type}</span>
+                            <h4 className="font-sans font-bold text-xs uppercase tracking-wide truncate">{proj.name}</h4>
+                            <span className="font-mono text-[8.5px] text-apricot-text-dim uppercase truncate block">{proj.type}</span>
                           </div>
                         </div>
 
                         {isSelected && (
-                          <span className="absolute -right-1.5 top-1/2 -translate-y-1/2 w-3 h-3 bg-[#2DD4BF] rounded-full blur-[4px]"></span>
+                          <span className="absolute -right-1.5 top-1/2 -translate-y-1/2 w-2.5 h-2.5 bg-apricot-accent rounded-full"></span>
                         )}
 
-                        <span className="font-mono text-[8px] text-[#3D6478] border border-[#1A3A5C]/50 px-1.2 py-0.2 rounded uppercase tracking-wider scale-90 md:block hidden">
+                        <span className="font-mono text-[8px] text-apricot-text-dim border border-apricot-border px-1.2 py-0.2 rounded uppercase tracking-wider scale-90 md:block hidden">
                           {proj.market}
                         </span>
                       </button>
@@ -382,63 +487,109 @@ export default function TechStack() {
               </div>
 
               {/* Live Signal Legend Bottom indicators */}
-              <div className="mt-6 pt-4 border-t border-[#1A3A5C]/25 flex items-center justify-between text-[10px] font-mono text-[#3D6478]">
-                <span>CONNECTORS ON GRID: {CONNECTIONS.length}</span>
-                <span className="flex items-center gap-3">
-                  <span className="flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-[#1A3A5C]/50"></span> STANDBY</span>
-                  <span className="flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-[#2DD4BF] animate-pulse"></span> SYSTEM ACTIVE FLOW</span>
+              <div className="mt-6 pt-4 border-t border-apricot-border flex items-center justify-between text-[9px] font-mono text-apricot-text-dim select-none">
+                <span>TOTAL REGISTERED LINKS: {CONNECTIONS.length}</span>
+                <span className="flex items-center gap-3 font-semibold">
+                  <span className="flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-apricot-border"></span> STANDBY</span>
+                  <span className="flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-apricot-accent animate-pulse"></span> TRACE SWEEPS ACTIVE</span>
                 </span>
               </div>
 
             </div>
 
             {/* Sidebar Signal Readout Panel (4 Columns) */}
-            <div className="lg:col-span-4 glass-panel bg-[#0F1E35]/25 border border-[#1A3A5C]/45 rounded-xl p-6 flex flex-col justify-between text-left relative overflow-hidden h-full">
+            <div className="lg:col-span-4 premium-card bg-apricot-secondary/40 border border-apricot-border rounded p-6 flex flex-col justify-between text-left relative overflow-hidden h-full">
               
-              <div className="absolute top-0 right-0 w-32 h-32 bg-[radial-gradient(#2DD4BF05_1px,transparent_1px)] bg-[size:12px_12px] opacity-40 pointer-events-none"></div>
+              <div className="absolute top-0 right-0 w-32 h-32 bg-[radial-gradient(rgba(192,79,131,0.015)_1px,transparent_1px)] bg-[size:12px_12px] opacity-40 pointer-events-none"></div>
 
               <div>
                 {/* Meta Stream label */}
-                <div className="flex items-center justify-between font-mono text-[10px] text-[#3D6478] pb-3.5 mb-5 border-b border-[#1A3A5C]/25">
-                  <span className="uppercase tracking-widest flex items-center gap-1.5">
-                    <Activity className="w-3.5 h-3.5 text-[#2DD4BF] animate-pulse" />
-                    SIGNAL METRIC CONSOLE
+                <div className="flex items-center justify-between font-mono text-[10px] text-apricot-text-dim pb-3.5 mb-5 border-b border-apricot-border select-none">
+                  <span className="uppercase tracking-widest flex items-center gap-1.5 text-apricot-accent font-bold">
+                    <Activity className="w-3.5 h-3.5" />
+                    SIGNAL READOUT CONSOLE
                   </span>
-                  <span>TEL_STATE_ONLINE</span>
+                  <span>ONLINE_RUNNING</span>
                 </div>
 
                 {/* Render Selected Node Card */}
-                <div className="mb-6">
-                  <span className="font-mono text-[9px] text-[#4A9EBF] uppercase tracking-wider block mb-1">
+                <div className="mb-5 pb-5 border-b border-apricot-border pb-5">
+                  <span className="font-mono text-[9px] text-apricot-text-dim uppercase tracking-wider block mb-1 select-none">
                     [ SELECTED GRID NODE ]
                   </span>
-                  <div className="flex items-center gap-3 bg-[#050A14] border border-[#1A3A5C]/45 p-3 rounded-lg">
-                    <div className="p-2 bg-[#0F1E35] border border-[#2DD4BF]/45 rounded-md text-[#2DD4BF] shadow-[0_0_8px_rgba(45,212,191,0.1)]">
+                  <div className="flex items-center gap-3 bg-apricot-card border border-apricot-border p-3 rounded">
+                    <div className="p-2 bg-apricot-secondary border border-apricot-border rounded text-apricot-accent">
                       {activeTech ? getTechIcon(activeTech, "w-5 h-5") : getProjectIcon(activeProj || "", "w-5 h-5")}
                     </div>
                     <div className="truncate">
-                      <h3 className="font-syne font-extrabold text-sm sm:text-base text-[#E8F4FD] uppercase tracking-tight truncate">
+                      <h3 className="font-sans font-bold text-sm text-apricot-text uppercase tracking-tight truncate">
                         {selectedNodeName}
                       </h3>
-                      <span className="font-mono text-[9px] text-[#7BA7BC] tracking-wider uppercase block">
+                      <span className="font-mono text-[9px] text-apricot-text-dim tracking-wider uppercase block">
                         {selectedNodeCategory}
                       </span>
                     </div>
                   </div>
-                  <p className="font-sans text-xs text-[#7BA7BC] mt-3 leading-relaxed">
+                  <p className="font-sans text-xs text-apricot-text-muted mt-2 leading-relaxed">
                     {selectedNodeDesc}
                   </p>
                 </div>
 
+                {/* Real-time Interactive Telemetry Runner (Ankit Extra Craft) */}
+                <div className="mb-5 pb-5 border-b border-apricot-border">
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="font-mono text-[9px] text-apricot-text-dim uppercase tracking-wider block select-none flex items-center gap-1">
+                      <Terminal className="w-3 h-3 text-apricot-accent" />
+                      [ SYSTEM INTEGRITY GATE ]
+                    </span>
+                    {isTesting ? (
+                      <span className="font-mono text-[8.5px] text-emerald-700 font-bold tracking-wider animate-pulse flex items-center gap-1.5 select-none">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> EXECUTING TRACE
+                      </span>
+                    ) : (
+                      <span className="font-mono text-[8.5px] text-apricot-text-dim tracking-wider uppercase select-none">
+                        READY SECURE
+                      </span>
+                    )}
+                  </div>
+
+                  {isTesting || consoleLogs.length > 0 ? (
+                    <div className="bg-[#241C1A] border border-apricot-border/60 text-[10px] text-apricot-bg font-mono p-3 rounded leading-relaxed min-h-[110px] max-h-[140px] overflow-y-auto space-y-1 block shadow-sm select-none">
+                      {consoleLogs.map((log, lidx) => (
+                        <div key={lidx} className="text-apricot-bg/90 truncate animate-fade-in">
+                          {log}
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="bg-apricot-secondary/40 border border-apricot-border/40 p-3 rounded flex flex-col items-center justify-center text-center select-none min-h-[110px]">
+                      <span className="font-sans text-[11px] text-apricot-text-muted">
+                        Test real-time systems integration signals and verify end-to-end active pipelines.
+                      </span>
+                    </div>
+                  )}
+
+                  <button
+                    onClick={runTelemetrySweep}
+                    disabled={isTesting}
+                    className={`w-full mt-3 font-mono text-[10px] font-bold uppercase tracking-wider px-3 py-2 rounded transition-all outline-none border cursor-pointer select-none flex items-center justify-center gap-1.5 ${
+                      isTesting 
+                        ? "bg-apricot-secondary text-apricot-text-dim border-apricot-border cursor-not-allowed"
+                        : "bg-apricot-card text-apricot-accent border-apricot-accent hover:bg-apricot-accent hover:text-apricot-card"
+                    }`}
+                  >
+                    {isTesting ? "TRAVERSING PIPELINE..." : "COMPILE DIAGNOSTIC SWEEP"}
+                  </button>
+                </div>
+
                 {/* Action lists showing direct connections */}
                 <div>
-                  <span className="font-mono text-[9px] text-[#4A9EBF] uppercase tracking-wider block mb-2.5">
-                    [ ACTIVE RELATIONS & ENGINEERING ROLES ]
+                  <span className="font-mono text-[9px] text-apricot-text-dim uppercase tracking-wider block mb-2 select-none">
+                    [ CONFLICT RECONCILIATIONS ]
                   </span>
 
-                  <div className="space-y-4 max-h-[200px] overflow-y-auto pr-1">
+                  <div className="space-y-3 max-h-[160px] overflow-y-auto pr-1">
                     {currentDetails.map((detail, idx) => {
-                      const counterpartId = activeTech ? detail.project : detail.tech;
                       const counterpartName = activeTech 
                         ? PROJECTS.find(p => p.id === detail.project)?.name || "" 
                         : detail.tech;
@@ -446,14 +597,14 @@ export default function TechStack() {
                       return (
                         <div 
                           key={idx} 
-                          className="p-3 rounded-md bg-[#050A14]/70 border border-[#1A3A5C]/35 hover:border-[#4A9EBF]/35 transition-colors group/row text-left"
+                          className="p-2.5 rounded bg-apricot-card border border-apricot-border hover:border-apricot-accent transition-colors text-left"
                         >
-                          <div className="flex items-center gap-2 text-xs font-bold font-syne text-[#E8F4FD] mb-1.5 uppercase tracking-wide">
-                            <span className="text-[#2DD4BF]">➔</span>
+                          <div className="flex items-center gap-2 text-xs font-bold font-sans text-apricot-text mb-1 uppercase tracking-wide">
+                            <span className="text-apricot-accent text-[9px]">➔</span>
                             <span>{counterpartName}</span>
                           </div>
                           
-                          <p className="font-sans text-[11px] text-[#7BA7BC] leading-relaxed">
+                          <p className="font-sans text-[11px] text-apricot-text-muted leading-relaxed">
                             {detail.notes}
                           </p>
                         </div>
@@ -461,7 +612,7 @@ export default function TechStack() {
                     })}
 
                     {currentDetails.length === 0 && (
-                      <div className="py-8 text-center text-[#3D6478] font-mono text-xs">
+                      <div className="py-6 text-center text-apricot-text-dim font-mono text-xs">
                         NO ACTIVE CONNECTIONS MAPPED
                       </div>
                     )}
@@ -471,19 +622,19 @@ export default function TechStack() {
               </div>
 
               {/* Bottom Quick Jump Action */}
-              <div className="mt-8 pt-4 border-t border-[#1A3A5C]/25 text-left">
+              <div className="mt-6 pt-4 border-t border-apricot-border text-left select-none">
                 {activeProj ? (
                   <button
                     onClick={() => handleScrollToSection("projects")}
-                    className="w-full flex items-center justify-between font-mono text-xs text-[#2DD4BF] bg-[#050A14] hover:bg-[#2DD4BF]/5 border border-[#2DD4BF]/30 hover:border-[#2DD4BF]/65 px-4 py-2.5 rounded-lg transition-colors group text-left cursor-pointer outline-none focus:ring-1"
+                    className="w-full flex items-center justify-between font-mono text-xs text-apricot-accent bg-apricot-card hover:bg-apricot-secondary border border-apricot-accent px-4 py-2.5 rounded transition-all group text-left cursor-pointer outline-none shadow-sm"
                   >
-                    <span>GO TO PROJECT PANEL</span>
-                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                    <span>GO TO CASE STUDIES CATALOGUE</span>
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform text-apricot-accent" />
                   </button>
                 ) : (
-                  <div className="font-mono text-[9px] text-[#3D6478] uppercase text-center py-2 relative">
-                    <Sparkles className="w-3 h-3 text-[#2DD4BF] inline-block mr-1.5 animate-spin" style={{ animationDuration: "3s" }} />
-                    SELECT ANY PROJECT ON GRAPH TO NAVIGATE DIRECTLY
+                  <div className="font-mono text-[9px] text-apricot-text-dim uppercase text-center py-2 relative">
+                    <Sparkles className="w-3 h-3 text-apricot-accent inline-block mr-1.5 animate-spin" style={{ animationDuration: "3s" }} />
+                    SELECT SECTORS ON GRAPH TO ANALYZE TOPOLOGY
                   </div>
                 )}
               </div>
@@ -494,12 +645,12 @@ export default function TechStack() {
 
         </div>
 
-        {/* 2. FLAT CATEGORIES LIST ROWS GRID (MIGRATED FROM ORIGINAL STACK) */}
-        <div className="text-left mt-20">
+        {/* 2. FLAT CATEGORIES LIST ROWS GRID */}
+        <div className="text-left mt-20 select-none">
           <div className="flex items-center gap-2 mb-6">
-            <Hammer className="w-4.5 h-4.5 text-[#4A9EBF]" />
-            <span className="font-mono text-[11px] font-bold text-[#4A9EBF] tracking-wider uppercase">
-              CATEGORIZED COMPRESSED DIRECTORY // RAW TECHNICAL LIBRARY
+            <Hammer className="w-4.5 h-4.5 text-apricot-accent" />
+            <span className="font-mono text-[10px] font-bold text-apricot-text-dim tracking-wider uppercase">
+              CATEGORIZED COMPRESSED DIRECTORY // ARCHITECTURE STANDARDS
             </span>
           </div>
 
@@ -508,25 +659,25 @@ export default function TechStack() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
-            className="max-w-4xl mx-auto flex flex-col border-t border-[#1A3A5C]/25"
+            className="max-w-4xl mx-auto flex flex-col border-t border-apricot-border"
           >
             {TECH_STACK.map((group, index) => (
               <motion.div
                 key={index}
                 variants={rowVariants}
-                className="py-5 border-b border-[#1A3A5C]/25 flex flex-col md:flex-row md:items-center items-start gap-4 md:gap-8 group"
+                className="py-5 border-b border-apricot-border flex flex-col lg:flex-row lg:items-center items-start gap-4 lg:gap-8 group"
               >
-                {/* Category Label */}
-                <div className="w-40 shrink-0 font-mono text-[11px] font-bold text-[#3D6478] uppercase group-hover:text-[#4A9EBF] transition-colors duration-200 text-left">
+                {/* Category Label - min-width 180px and mb-3 on tablet/mobile, mb-0 on lg */}
+                <div className="lg:min-w-[180px] lg:w-[180px] shrink-0 mb-3 lg:mb-0 font-mono text-[10px] font-bold text-apricot-text-dim uppercase group-hover:text-apricot-accent transition-colors duration-200 text-left">
                   // {group.category}
                 </div>
 
-                {/* Badges Container */}
-                <div className="flex flex-wrap gap-2.5">
+                {/* Badges Container - flex-wrap and gap-2 to avoid badges clashing/overflowing */}
+                <div className="flex flex-wrap gap-2">
                   {group.items.map((tool) => (
                     <span
                       key={tool}
-                      className="font-mono text-xs text-[#7BA7BC] bg-[#050A14] hover:text-[#E8F4FD] hover:bg-[#050A14] border border-[#1A3A5C]/60 hover:border-[#4A9EBF]/60 px-3.5 py-1.8 rounded-md transition-all duration-300"
+                      className="font-mono text-xs text-apricot-text-muted bg-apricot-card hover:text-apricot-accent border border-apricot-border hover:border-apricot-accent px-3.5 py-1.5 rounded transition-all duration-300"
                     >
                       {tool}
                     </span>
@@ -539,8 +690,8 @@ export default function TechStack() {
         </div>
 
         {/* Certification notice watermark */}
-        <div className="flex items-center justify-center gap-1.5 mt-16 font-mono text-[10px] text-[#3D6478]">
-          <Hammer className="w-3.5 h-3.5 text-[#2DD4BF]" /> ALL PACKAGES IN PRODUCTION SINCE 2022
+        <div className="flex items-center justify-center gap-1.5 mt-16 font-mono text-[10px] text-apricot-text-dim select-none uppercase">
+          <Hammer className="w-3.5 h-3.5 text-apricot-accent" /> ALL ARCHITECTURE PIPELINES STABILIZED SINCE 2022
         </div>
 
       </div>

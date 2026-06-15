@@ -16,11 +16,9 @@ import {
   Layers, 
   Workflow,
   HelpCircle,
-  TrendingUp,
-  Cable,
-  ArrowUpRight,
   Sparkles,
-  Link2
+  Link2,
+  Cable
 } from "lucide-react";
 
 interface Collaborator {
@@ -116,7 +114,7 @@ const COLLABORATORS: Collaborator[] = [
   {
     id: "ceramic",
     name: "Ceramic Identity Metadata",
-    description: "Decentralized Sovereign Steaming",
+    description: "Decentralized Sovereign Streaming",
     detail: "Anchored signed credential hashes within decentralized database metadata pipelines, adhering strictly to global data protection and GDPR guidelines.",
     icon: Database,
     metric: "0% Persistent PII",
@@ -140,7 +138,6 @@ const COLLABORATORS: Collaborator[] = [
 export default function CollaborationMarquee() {
   const [activePartner, setActivePartner] = useState<Collaborator | null>(null);
 
-  // Triple the array to guarantee zero gap during looping scrolling on ultrawide monitors
   const tripledPartners = useMemo(() => {
     return [...COLLABORATORS, ...COLLABORATORS, ...COLLABORATORS];
   }, []);
@@ -153,9 +150,8 @@ export default function CollaborationMarquee() {
   };
 
   return (
-    <div className="w-full relative py-12 border-b border-[#1A3A5C]/20 bg-[#050A14]/40 overflow-hidden">
+    <div className="w-full relative py-12 border-b border-apricot-border bg-apricot-secondary/50 overflow-hidden">
       
-      {/* Styles for continuous infinite marquee looping */}
       <style>{`
         @keyframes marquee {
           0% {
@@ -168,7 +164,7 @@ export default function CollaborationMarquee() {
         .marquee-track {
           display: flex;
           width: max-content;
-          animation: marquee 45s linear infinite;
+          animation: marquee 50s linear infinite;
         }
         .marquee-track:hover {
           animation-play-state: paused;
@@ -179,21 +175,21 @@ export default function CollaborationMarquee() {
         
         {/* Subsection Header */}
         <div className="flex flex-col items-center text-center mb-8 relative select-none">
-          <div className="inline-flex items-center gap-1 bg-[#2DD4BF]/10 border border-[#2DD4BF]/30 px-2.5 py-0.5 rounded-full text-[9px] font-mono text-[#2DD4BF] uppercase tracking-wider mb-2">
-            <Cable className="w-3 h-3 text-[#2DD4BF]" />
-            PROGRAMMATIC PARTNER COLLABORATIONS & COMPLIANCE CHANNELS
+          <div className="inline-flex items-center gap-1.5 bg-apricot-accent/5 border border-apricot-border px-3 py-1 rounded text-[10px] font-mono text-apricot-accent uppercase tracking-wider mb-2">
+            <Cable className="w-3.5 h-3.5 text-apricot-accent" />
+            PROGRAMMATIC COLLABORATIONS & SECURE CHANNELS
           </div>
-          <h4 className="font-syne font-extrabold text-sm sm:text-base text-[#7BA7BC] uppercase tracking-wider">
+          <h4 className="font-serif italic font-medium text-apricot-text text-base sm:text-lg tracking-wide">
             Ecosystem Integration Map
           </h4>
         </div>
 
         {/* Scrolling Viewport */}
-        <div className="w-full relative overflow-hidden py-2 px-1 border-y border-[#1A3A5C]/15 bg-[#0A1628]/15">
+        <div className="w-full relative overflow-hidden py-2 px-1 border-y border-apricot-border bg-apricot-bg/40">
           
           {/* Left/Right ambient masking overlays */}
-          <div className="absolute top-0 bottom-0 left-0 w-16 sm:w-32 bg-gradient-to-r from-[#050A14] to-transparent z-10 pointer-events-none" />
-          <div className="absolute top-0 bottom-0 right-0 w-16 sm:w-32 bg-gradient-to-l from-[#050A14] to-transparent z-10 pointer-events-none" />
+          <div className="absolute top-0 bottom-0 left-0 w-16 sm:w-32 bg-gradient-to-r from-apricot-bg to-transparent z-10 pointer-events-none" />
+          <div className="absolute top-0 bottom-0 right-0 w-16 sm:w-32 bg-gradient-to-l from-apricot-bg to-transparent z-10 pointer-events-none" />
 
           {/* Marquee sliding track container */}
           <div className="marquee-track flex gap-4 pr-4">
@@ -207,25 +203,25 @@ export default function CollaborationMarquee() {
                   onClick={() => {
                     setActivePartner(isActive ? null : partner);
                   }}
-                  className={`flex items-center gap-3 px-5 py-3 rounded-lg border transition-all duration-300 cursor-pointer min-w-[240px] select-none ${
+                  className={`flex items-center gap-3 px-5 py-3.5 rounded border transition-all duration-300 cursor-pointer min-w-[250px] select-none ${
                     isActive
-                      ? "bg-[#0F1E35] border-[#2DD4BF] shadow-[0_0_15px_rgba(45,212,191,0.12)] text-[#E8F4FD]"
-                      : "bg-[#0F1E35]/40 border-[#1A3A5C]/35 text-[#7BA7BC] hover:border-[#4A9EBF]/60 hover:text-[#E8F4FD] hover:bg-[#0F1E35]/65"
+                      ? "bg-apricot-card border-apricot-accent shadow-sm text-apricot-text"
+                      : "bg-apricot-card/70 border-apricot-border text-apricot-text-muted hover:border-apricot-accent hover:text-apricot-text"
                   }`}
                 >
-                  <div className={`p-1.5 rounded-md border transition-colors ${
+                  <div className={`p-1.5 rounded transition-colors ${
                     isActive
-                      ? "bg-[#2DD4BF]/10 border-[#2DD4BF]/40 text-[#2DD4BF]"
-                      : "bg-[#0A1628]/80 border-[#1A3A5C]/30 text-[#4A9EBF]"
+                      ? "bg-apricot-accent/10 border-apricot-accent/25 text-apricot-accent"
+                      : "bg-apricot-secondary border-apricot-border text-apricot-text-dim"
                   }`}>
                     <Icon className="w-4 h-4" />
                   </div>
                   
                   <div className="flex flex-col text-left">
-                    <span className="font-syne font-extrabold text-[11px] uppercase tracking-wide leading-none mb-0.5">
+                    <span className="font-sans font-bold text-[12px] tracking-wide leading-none mb-1">
                       {partner.name}
                     </span>
-                    <span className="font-mono text-[8px] text-[#3D6478] uppercase truncate leading-none">
+                    <span className="font-mono text-[8.5px] text-apricot-text-dim uppercase truncate leading-none">
                       {partner.description}
                     </span>
                   </div>
@@ -236,14 +232,10 @@ export default function CollaborationMarquee() {
 
         </div>
 
-        {/* Dynamic Integration Intelligence Logger Block below */}
+        {/* Integration Details Panel Box */}
         <div className="mt-6 flex justify-center">
-          <div className="w-full max-w-4xl min-h-[92px] glass-panel bg-[#050A14] border border-[#1A3A5C]/50 rounded-xl p-4 flex flex-col justify-between relative overflow-hidden text-left">
+          <div className="w-full max-w-4xl min-h-[96px] premium-card bg-apricot-card rounded p-5 flex flex-col justify-between relative overflow-hidden text-left">
             
-            {/* Ambient matrix accent lines */}
-            <div className="absolute top-0 right-0 w-3 h-3 border-r border-t border-[#2DD4BF]/45 rounded-tr" />
-            <div className="absolute bottom-0 left-0 w-3 h-3 border-l border-b border-[#2DD4BF]/25 rounded-bl" />
-
             <AnimatePresence mode="wait">
               {activePartner ? (
                 <motion.div
@@ -252,36 +244,36 @@ export default function CollaborationMarquee() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -3 }}
                   transition={{ duration: 0.18 }}
-                  className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center"
+                  className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center"
                 >
                   
                   {/* Detailed summary (8 Cols) */}
-                  <div className="md:col-span-8 flex flex-col gap-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-[9px] text-[#2DD4BF] font-extrabold bg-[#0F1E35] border border-[#1A3A5C]/50 p-0.5 px-1.5 rounded uppercase select-none">
+                  <div className="md:col-span-8 flex flex-col gap-1.5">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <span className="font-mono text-[9px] text-apricot-accent font-bold bg-apricot-secondary border border-apricot-border p-0.5 px-2 rounded uppercase select-none">
                         INTEGRATION ACTIVE // {activePartner.name.toUpperCase()}
                       </span>
                       <button 
                         onClick={scrollToCaseStudySection}
-                        className="inline-flex items-center gap-1 font-mono text-[8.5px] text-[#4A9EBF] hover:text-[#2DD4BF] transition-colors leading-none"
+                        className="inline-flex items-center gap-1 font-mono text-[9px] text-apricot-text hover:text-apricot-accent transition-colors leading-none"
                       >
-                        <Link2 className="w-2.5 h-2.5" />
-                        <span>LINK TO: {activePartner.caseStudyName.toUpperCase()} ↗</span>
+                        <Link2 className="w-3 h-3" />
+                        <span>LINK TO: {activePartner.caseStudyName.toUpperCase()} ➔</span>
                       </button>
                     </div>
                     
-                    <p className="font-sans text-xs text-[#E8F4FD] leading-relaxed mt-1">
+                    <p className="font-sans text-xs text-apricot-text-muted leading-relaxed">
                       {activePartner.detail}
                     </p>
                   </div>
 
                   {/* Quantitative verified stats metrics (4 Cols) */}
-                  <div className="md:col-span-4 bg-[#0A1628]/60 border border-[#1A3A5C]/45 rounded-lg p-2.5 flex flex-col justify-center items-center text-center font-mono select-none">
-                    <span className="text-[7.5px] text-[#3D6478] uppercase font-bold leading-none mb-1">
+                  <div className="md:col-span-4 bg-apricot-secondary/40 border border-apricot-border rounded p-3 flex flex-col justify-center items-center text-center font-mono select-none">
+                    <span className="text-[8px] text-apricot-text-dim uppercase font-bold leading-none mb-1.5">
                       {activePartner.metricLabel}
                     </span>
-                    <div className="text-[#2DD4BF] text-sm font-extrabold flex items-center gap-1 leading-tight uppercase">
-                      <Sparkles className="w-3.5 h-3.5 text-[#2DD4BF] animate-pulse" />
+                    <div className="text-apricot-accent text-sm font-extrabold flex items-center gap-1 leading-tight uppercase">
+                      <Sparkles className="w-3.5 h-3.5 text-apricot-accent animate-pulse" />
                       <span>{activePartner.metric}</span>
                     </div>
                   </div>
@@ -293,22 +285,22 @@ export default function CollaborationMarquee() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  className="flex flex-col sm:flex-row items-center justify-between gap-4 h-full py-1.5"
+                  className="flex flex-col sm:flex-row items-center justify-between gap-4 h-full py-1"
                 >
-                  <div className="flex items-center gap-2.5 text-[#3D6478]">
-                    <HelpCircle className="w-5 h-5 text-[#1A3A5C] shrink-0" />
+                  <div className="flex items-center gap-3 text-apricot-text-muted">
+                    <HelpCircle className="w-5 h-5 text-apricot-accent/40 shrink-0" />
                     <div className="flex flex-col text-left">
-                      <span className="font-mono text-[9px] font-extrabold text-[#4A9EBF] uppercase">
+                      <span className="font-mono text-[9px] font-bold text-apricot-accent uppercase">
                         [ECOSYSTEM INTELLIGENCE ACCESS REGISTER]
                       </span>
-                      <p className="font-sans text-[11px] text-[#7BA7BC] mt-0.5 leading-tight">
+                      <p className="font-sans text-[11px] text-apricot-text-muted mt-0.5 leading-tight">
                         Select any moving collaborator badge inside the marquee track above to inspect raw compliance links, data payloads, and verification benchmarks.
                       </p>
                     </div>
                   </div>
 
-                  <div className="font-mono text-[8px] text-[#3D6478] bg-[#0A1628] border border-[#1A3A5C]/35 px-2 py-1 rounded max-w-xs self-center sm:self-auto text-center sm:text-right">
-                    TTY::ACTIVE_LISTENERS // SECURE_PORTALE
+                  <div className="font-mono text-[8px] text-apricot-text-dim bg-apricot-secondary/60 border border-apricot-border px-2.5 py-1 rounded max-w-xs self-center sm:self-auto text-center sm:text-right">
+                    TTY::ACTIVE_LISTENERS // SECURE_PORTAL
                   </div>
                 </motion.div>
               )}

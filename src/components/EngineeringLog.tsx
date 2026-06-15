@@ -28,7 +28,9 @@ import {
   Clock,
   ExternalLink,
   ChevronRight,
-  AlertTriangle
+  AlertTriangle,
+  Moon,
+  Sun
 } from "lucide-react";
 
 export interface LogEntry {
@@ -47,14 +49,13 @@ export interface LogEntry {
   hazards: string[];
 }
 
-// High-caliber preloaded seed posts
-const INITIAL_LOGS: LogEntry[] = [
+export const INITIAL_LOGS: LogEntry[] = [
   {
     id: "log-01",
     title: "Refactoring Reentrancy Mutex Guards on ERC-20 Ledger Bridges",
     slug: "refactoring-reentrancy-mutex-guards",
     date: "2026-06-12",
-    author: "Ankit Kumar",
+    author: "Ankit Sharma",
     role: "Senior Distributed Architect",
     category: "Applied Cryptography",
     readingTime: "5 min read",
@@ -67,7 +68,7 @@ Analysis of the ledger bridge contract revealed that standard balance sweeps res
 
 ### 2. STRUCTURAL CONTRACT ARCHITECTURE
 Legacy implementation (Vulnerable):
-\`\`\`solidity
+\`\`solidity
 // ❌ VULNERABLE CODE - Transfer before state update
 function sweepEscrow(bytes32 depositId) external {
     uint256 amount = escrowBalances[depositId];
@@ -79,14 +80,14 @@ function sweepEscrow(bytes32 depositId) external {
     
     escrowBalances[depositId] = 0; // State mutation too late!
 }
-\`\`\`
+\`\`
 
 Our patch aligns both the Solidity contract layout with the **Checks-Effects-Interactions** model and maps local API gates to prevent webhook redundancy.
 
 ### 3. THE RECONCILIATION ENGINE PATCH
 We deployed a dynamic, dual-ledger lock. First, we shifted the contract's local variable updates to occur *before* the external bridge call. Second, we deployed an atomic Redis mutex locks in our Express gateway.
 
-\`\`\`solidity
+\`\`solidity
 // ✅ HARDENED CODE - State modified FIRST
 function sweepEscrowSecure(bytes32 depositId) external nonReentrant {
     uint256 amount = escrowBalances[depositId];
@@ -100,7 +101,7 @@ function sweepEscrowSecure(bytes32 depositId) external nonReentrant {
     (bool success, ) = targetBridge.call(abi.encodeWithSignature("mint(address,uint256)", userAddress, amount));
     require(success, "Bridge call reversed");
 }
-\`\`\``,
+\`\``,
     codeSnippet: `// API Mutex lock implementation
 const acquireMutexLock = async (depositId: string): Promise<boolean> => {
   const absoluteKey = \`lock:escrow:\${depositId}\`;
@@ -114,7 +115,7 @@ const acquireMutexLock = async (depositId: string): Promise<boolean> => {
     title: "Quantizing Spatio-Temporal GCN Road Networks into 8-Bit Interstitial Math",
     slug: "quantizing-spatio-temporal-gcn",
     date: "2026-05-28",
-    author: "Ankit Kumar",
+    author: "Ankit Sharma",
     role: "ML Systems Director",
     category: "ML Edge Inference",
     readingTime: "7 min read",
@@ -157,7 +158,7 @@ tflite_quant_model = converter.convert()`,
     title: "Linear String Indexing & Multi-Core Bitmask Checks for FinCEN Lists",
     slug: "linear-string-indexing-fincen",
     date: "2026-04-15",
-    author: "Ankit Kumar",
+    author: "Ankit Sharma",
     role: "Systems Specialist",
     category: "Compliance Automation",
     readingTime: "4 min read",
@@ -194,7 +195,7 @@ const checkSanctionFilter = async (clientName: string): Promise<boolean> => {
     title: "Eliminating Thread Logs on Multi-Worker Geosharded Ingestion Sockets",
     slug: "eliminating-thread-logs-geosharded",
     date: "2026-03-02",
-    author: "Ankit Kumar",
+    author: "Ankit Sharma",
     role: "Core Platform Architect",
     category: "High-Rate Ingestion",
     readingTime: "6 min read",
@@ -222,7 +223,7 @@ message VehicleCoordinates {
 ### 3. GEOSHARDED CLUSTER NETWORKS
 Rather than subscribing to a single consolidated data channel, we divided our Redis message queues into localized geospatial sectors. 
 
-NodeJS worker threads only listen to coordinates originating within their assigned sector, splitting the data traffic across separate hardware processor cores. Packet drop rates plummeted to exactly 0.00%.`,
+Rather than sending signals globally, NodeJS worker threads only listen to coordinates originating within their assigned sector, splitting the data traffic across separate hardware processor cores. Packet drop rates plummeted to exactly 0.00%.`,
     codeSnippet: `// Spatial Sector Segment Logic
 export function getSpatialClusterShard(lat: number, lg: number): string {
   const sectorX = Math.floor((lg + 180) / 5); // 5-degree intervals
@@ -238,12 +239,28 @@ export default function EngineeringLog() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
   const [activeReadLog, setActiveReadLog] = useState<LogEntry | null>(null);
+
+  const [isPaperDark, setIsPaperDark] = useState(() => {
+    try {
+      return localStorage.getItem("aegis_paper_dark") === "true";
+    } catch (e) {
+      return false;
+    }
+  });
+
+  const togglePaperDark = () => {
+    setIsPaperDark((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem("aegis_paper_dark", String(next));
+      } catch (e) {}
+      return next;
+    });
+  };
   
-  // Creation/Management Panel State toggle
   const [showAdminConsole, setShowAdminConsole] = useState(false);
   const [successToast, setSuccessToast] = useState<string | null>(null);
 
-  // New log form states
   const [newTitle, setNewTitle] = useState("");
   const [newCategory, setNewCategory] = useState<LogEntry["category"]>("Applied Cryptography");
   const [newDepth, setNewDepth] = useState<LogEntry["technicalDepth"]>("Extremely High");
@@ -252,7 +269,6 @@ export default function EngineeringLog() {
   const [newCodeSnippet, setNewCodeSnippet] = useState("");
   const [newHazards, setNewHazards] = useState("");
 
-  // Load posts from localStorage or preset INITIAL_LOGS
   useEffect(() => {
     try {
       const stored = localStorage.getItem("aegis_engineering_logs");
@@ -267,7 +283,6 @@ export default function EngineeringLog() {
     }
   }, []);
 
-  // Filter lists based on text search & active category tabs
   const filteredLogs = useMemo(() => {
     return logs.filter((log) => {
       const matchesCategory = selectedCategory === "ALL" || log.category === selectedCategory;
@@ -285,10 +300,8 @@ export default function EngineeringLog() {
     });
   }, [logs, selectedCategory, searchQuery]);
 
-  // Categories unique lists
   const categories = ["ALL", "Applied Cryptography", "ML Edge Inference", "Compliance Automation", "High-Rate Ingestion", "Distributed Consensus"];
 
-  // Handle post submit creation
   const handlePublishLog = (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -307,8 +320,8 @@ export default function EngineeringLog() {
       title: newTitle.trim(),
       slug: newTitle.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-"),
       date: new Date().toISOString().split('T')[0],
-      author: "Ankit Kumar (Visitor Mode)",
-      role: "Visiting Principal System auditor",
+      author: "Ankit Sharma (Visitor Mode)",
+      role: "Visiting Systems Auditor",
       category: newCategory,
       readingTime: `${Math.max(2, Math.ceil(newContent.length / 800))} min read`,
       technicalDepth: newDepth,
@@ -322,18 +335,14 @@ export default function EngineeringLog() {
     setLogs(updated);
     localStorage.setItem("aegis_engineering_logs", JSON.stringify(updated));
 
-    // Reset Form fields
     setNewTitle("");
     setNewSummary("");
     setNewContent("");
     setNewCodeSnippet("");
     setNewHazards("");
     
-    // UI notifications
     setSuccessToast("Technical log successfully added to browser ledger!");
     setShowAdminConsole(false);
-    
-    // Automatically select the newly created log for immediate visual readout
     setActiveReadLog(createdLog);
 
     setTimeout(() => {
@@ -341,7 +350,6 @@ export default function EngineeringLog() {
     }, 4500);
   };
 
-  // Reset logs back to original defaults
   const handleResetDefaults = () => {
     if (confirm("Reset current engineering logs back to official original seeds?")) {
       setLogs(INITIAL_LOGS);
@@ -352,9 +360,8 @@ export default function EngineeringLog() {
     }
   };
 
-  // Delete individual log
   const handleDeleteLog = (id: string, e: React.MouseEvent) => {
-    e.stopPropagation(); // prevent opening reader modal
+    e.stopPropagation();
     if (confirm("Proceed to delete this log entry permanently?")) {
       const filtered = logs.filter(l => l.id !== id);
       setLogs(filtered);
@@ -368,39 +375,40 @@ export default function EngineeringLog() {
   };
 
   return (
-    <section id="engineering-log" className="bg-[#050A14] py-24 relative border-t border-[#1A3A5C]/25 overflow-hidden">
-      
-      {/* Decorative ambient background grid elements */}
-      <div className="absolute inset-0 bg-[#050A14]/90 bg-[radial-gradient(#2DD4BF02_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none"></div>
+    <section id="engineering-log" className="bg-apricot-bg py-24 relative border-t border-apricot-border overflow-hidden">
+      <div className="absolute inset-0 bg-apricot-secondary/10 bg-[radial-gradient(rgba(192,79,131,0.01)_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none"></div>
       
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         
         {/* Header Block */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 text-left">
           <div className="flex-1">
-            <div className="inline-flex items-center gap-1.5 bg-[#4A9EBF]/10 border border-[#4A9EBF]/30 px-2.5 py-0.5 rounded-full text-[9.5px] font-mono text-[#4A9EBF] uppercase tracking-wider mb-3">
-              <Terminal className="w-3.5 h-3.5 text-[#2DD4BF]" />
+            <div className="inline-flex items-center gap-1.5 bg-apricot-accent/5 border border-apricot-border px-2.5 py-0.5 rounded text-[9.5px] font-mono text-apricot-accent uppercase tracking-wider mb-3 select-none">
+              <Terminal className="w-3.5 h-3.5 text-apricot-accent" />
               SECURE DECENTRALIZED LOG REGISTERS
             </div>
-            <h2 className="font-syne font-extrabold text-3xl sm:text-4xl text-[#E8F4FD] uppercase tracking-tight">
-              Aegis Engineering Log
+            <h2 
+              className="font-serif italic font-medium text-apricot-text"
+              style={{ fontSize: "clamp(28px, 5vw, 48px)", lineHeight: "1.15" }}
+            >
+              Engineering Lab Journal
             </h2>
-            <p className="font-sans text-xs sm:text-sm text-[#7BA7BC] mt-2 max-w-2xl leading-relaxed">
-              Highly technical analyses of distributed performance problems, network latency optimizations, and cryptographic compliance controls. Managed locally in your browser cache.
+            <p className="font-sans text-xs sm:text-sm text-apricot-text-muted mt-2 max-w-2xl leading-relaxed">
+              Highly technical analyses of software performance problems, network latency optimizations, and cryptographic compliance controls. Real-time entries persist locally in your browser cache.
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-2 shrink-0">
+          <div className="flex flex-wrap gap-2 shrink-0 select-none">
             <button
               onClick={() => setShowAdminConsole(!showAdminConsole)}
-              className="px-4 py-2 bg-[#2DD4BF]/10 hover:bg-[#2DD4BF]/20 border border-[#2DD4BF]/40 text-[#2DD4BF] rounded-lg font-mono text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-[0_0_12px_rgba(45,212,191,0.04)]"
+              className="px-4 py-2 bg-apricot-card hover:bg-apricot-secondary border border-apricot-accent text-apricot-accent rounded font-mono text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-sm"
             >
               <Plus className="w-4 h-4" />
-              <span>DRAFT LOG ENTRY</span>
+              <span>DRAFT JOURNAL ENTRY</span>
             </button>
             <button
               onClick={handleResetDefaults}
-              className="p-2 bg-[#0F1E35]/40 hover:bg-[#0F1E35] border border-[#1A3A5C]/40 text-[#3D6478] hover:text-[#7BA7BC] rounded-lg font-mono text-xs transition-all cursor-pointer"
+              className="p-2 bg-apricot-card hover:bg-apricot-secondary border border-apricot-border text-apricot-text-dim hover:text-apricot-text rounded transition-all cursor-pointer"
               title="Reset records"
             >
               <RefreshCw className="w-4 h-4" />
@@ -415,12 +423,12 @@ export default function EngineeringLog() {
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="mb-6 p-4 bg-emerald-950/20 border border-emerald-500/40 rounded-xl flex items-center gap-3 text-emerald-400 font-mono text-xs text-left"
+              className="mb-6 p-4 bg-emerald-50 border border-emerald-200 rounded flex items-center gap-3 text-emerald-800 font-mono text-xs text-left"
             >
-              <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
+              <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
               <div className="flex-1">
-                <span className="font-bold uppercase block">[STATUS SUCCESS]</span>
-                <span className="text-[#E8F4FD] mt-0.5 block">{successToast}</span>
+                <span className="font-bold block uppercase tracking-wide">[STATUS SUCCESS]</span>
+                <span className="text-emerald-900 mt-0.5 block">{successToast}</span>
               </div>
             </motion.div>
           )}
@@ -437,20 +445,19 @@ export default function EngineeringLog() {
             >
               <form 
                 onSubmit={handlePublishLog}
-                className="glass-panel p-6 bg-[#050A14] border border-[#2DD4BF]/35 rounded-xl text-left flex flex-col gap-5 relative"
+                className="premium-card p-6 bg-apricot-card border border-apricot-accent rounded text-left flex flex-col gap-5 relative"
               >
-                {/* Visual marker */}
-                <div className="absolute top-0 right-0 w-24 h-[1px] bg-gradient-to-l from-[#2DD4BF] to-transparent"></div>
+                <div className="absolute top-0 right-0 w-24 h-px bg-gradient-to-l from-apricot-accent to-transparent"></div>
                 
-                <div className="flex items-center justify-between border-b border-[#1A3A5C]/20 pb-3">
-                  <span className="font-mono text-xs font-extrabold text-[#2DD4BF] flex items-center gap-2">
+                <div className="flex items-center justify-between border-b border-apricot-border pb-3 select-none">
+                  <span className="font-mono text-xs font-extrabold text-apricot-accent flex items-center gap-2">
                     <Plus className="w-4 h-4" />
                     CREATE NEW ENGINEERING CHRONICLE POST
                   </span>
                   <button
                     type="button"
                     onClick={() => setShowAdminConsole(false)}
-                    className="font-mono text-[10px] text-[#3D6478] hover:text-[#E8F4FD] transition-colors"
+                    className="font-mono text-[10px] text-apricot-text-dim hover:text-apricot-text transition-colors"
                   >
                     [CANCEL]
                   </button>
@@ -459,7 +466,7 @@ export default function EngineeringLog() {
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
                   {/* Title field */}
                   <div className="md:col-span-8 flex flex-col gap-1.5">
-                    <label className="font-mono text-[9px] text-[#3D6478] uppercase font-bold">
+                    <label className="font-mono text-[9px] text-apricot-text-dim uppercase font-bold">
                       Post Title (Log Heading) *
                     </label>
                     <input
@@ -468,19 +475,19 @@ export default function EngineeringLog() {
                       value={newTitle}
                       onChange={(e) => setNewTitle(e.target.value)}
                       placeholder="e.g. Solving Memory Fragmentation on Redis Key Clusters"
-                      className="bg-[#0A1628]/45 border border-[#1A3A5C]/50 rounded px-3 py-2 text-xs font-mono text-[#E8F4FD] placeholder-[#3D6478] outline-none focus:border-[#4A9EBF] transition-all"
+                      className="bg-apricot-secondary border border-apricot-border rounded px-3 py-2 text-xs font-mono text-apricot-text placeholder-apricot-text-dim outline-none focus:border-apricot-accent transition-all"
                     />
                   </div>
 
                   {/* Category Field */}
                   <div className="md:col-span-4 flex flex-col gap-1.5">
-                    <label className="font-mono text-[9px] text-[#3D6478] uppercase font-bold">
+                    <label className="font-mono text-[9px] text-apricot-text-dim uppercase font-bold">
                       Engineering Category *
                     </label>
                     <select
                       value={newCategory}
                       onChange={(e) => setNewCategory(e.target.value as any)}
-                      className="bg-[#0A1628]/45 border border-[#1A3A5C]/50 rounded px-2.5 py-2 text-xs font-mono text-[#7BA7BC] outline-none focus:border-[#4A9EBF]"
+                      className="bg-apricot-secondary border border-apricot-border rounded px-2.5 py-2 text-xs font-mono text-apricot-text-muted outline-none focus:border-apricot-accent"
                     >
                       <option value="Applied Cryptography">Applied Cryptography</option>
                       <option value="ML Edge Inference">ML Edge Inference</option>
@@ -494,13 +501,13 @@ export default function EngineeringLog() {
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
                   {/* Technical Depth */}
                   <div className="md:col-span-4 flex flex-col gap-1.5">
-                    <label className="font-mono text-[9px] text-[#3D6478] uppercase font-bold">
+                    <label className="font-mono text-[9px] text-apricot-text-dim uppercase font-bold">
                       Technical Depth Level
                     </label>
                     <select
                       value={newDepth}
                       onChange={(e) => setNewDepth(e.target.value as any)}
-                      className="bg-[#0A1628]/45 border border-[#1A3A5C]/50 rounded px-2.5 py-2 text-xs font-mono text-[#4A9EBF] outline-none focus:border-[#4A9EBF]"
+                      className="bg-apricot-secondary border border-apricot-border rounded px-2.5 py-2 text-xs font-mono text-apricot-accent outline-none focus:border-apricot-accent"
                     >
                       <option value="High">Level: High</option>
                       <option value="Extremely High">Level: Extremely High</option>
@@ -510,7 +517,7 @@ export default function EngineeringLog() {
 
                   {/* Hazard tags mapping */}
                   <div className="md:col-span-8 flex flex-col gap-1.5">
-                    <label className="font-mono text-[9px] text-[#3D6478] uppercase font-bold">
+                    <label className="font-mono text-[9px] text-apricot-text-dim uppercase font-bold">
                       Hazard / Topic Identifiers (comma separated)
                     </label>
                     <input
@@ -518,14 +525,14 @@ export default function EngineeringLog() {
                       value={newHazards}
                       onChange={(e) => setNewHazards(e.target.value)}
                       placeholder="e.g. MEMORY_LEAK, REDIS, CACHE_DRIFT"
-                      className="bg-[#0A1628]/45 border border-[#1A3A5C]/50 rounded px-3 py-2 text-xs font-mono text-[#E8F4FD] placeholder-[#3D6478] outline-none focus:border-[#4A9EBF]"
+                      className="bg-apricot-secondary border border-apricot-border rounded px-3 py-2 text-xs font-mono text-apricot-text placeholder-apricot-text-dim outline-none focus:border-apricot-accent"
                     />
                   </div>
                 </div>
 
                 {/* Summary field */}
                 <div className="flex flex-col gap-1.5">
-                  <label className="font-mono text-[9px] text-[#3D6478] uppercase font-bold">
+                  <label className="font-mono text-[9px] text-apricot-text-dim uppercase font-bold">
                     Brief Summary (Aesthetic Teaser) *
                   </label>
                   <input
@@ -534,13 +541,13 @@ export default function EngineeringLog() {
                     value={newSummary}
                     onChange={(e) => setNewSummary(e.target.value)}
                     placeholder="Short summary highlighting the core problem vectors and solution mechanics..."
-                    className="bg-[#0A1628]/45 border border-[#1A3A5C]/50 rounded px-3 py-2 text-xs font-mono text-[#E8F4FD] placeholder-[#3D6478] outline-none focus:border-[#4A9EBF]"
+                    className="bg-apricot-secondary border border-apricot-border rounded px-3 py-2 text-xs font-mono text-apricot-text placeholder-apricot-text-dim outline-none focus:border-apricot-accent"
                   />
                 </div>
 
-                {/* Content body (long form markdown compatible) */}
+                {/* Content body */}
                 <div className="flex flex-col gap-1.5">
-                  <label className="font-mono text-[9px] text-[#3D6478] uppercase font-bold">
+                  <label className="font-mono text-[9px] text-apricot-text-dim uppercase font-bold">
                     Technical Narrative Content Body (Markdown is supported) *
                   </label>
                   <textarea
@@ -549,13 +556,13 @@ export default function EngineeringLog() {
                     value={newContent}
                     onChange={(e) => setNewContent(e.target.value)}
                     placeholder="Use markdown headers (###), paragraphs, or bullet logs to explain the incident, root cause, and deployment resolution..."
-                    className="bg-[#0A1628]/45 border border-[#1A3A5C]/50 rounded p-3 text-xs font-mono text-[#E8F4FD] placeholder-[#3D6478] outline-none focus:border-[#4A9EBF] h-[160px] resize-y"
+                    className="bg-apricot-secondary border border-apricot-border rounded p-3 text-xs font-mono text-apricot-text placeholder-apricot-text-dim outline-none focus:border-apricot-accent h-[160px] resize-y"
                   />
                 </div>
 
                 {/* Code Snippet field */}
                 <div className="flex flex-col gap-1.5">
-                  <label className="font-mono text-[9px] text-[#3D6478] uppercase font-bold">
+                  <label className="font-mono text-[9px] text-apricot-text-dim uppercase font-bold">
                     Code Patch Snippet (Optional)
                   </label>
                   <textarea
@@ -563,7 +570,7 @@ export default function EngineeringLog() {
                     value={newCodeSnippet}
                     onChange={(e) => setNewCodeSnippet(e.target.value)}
                     placeholder="// e.g. code snippets detailing helper structures, contract functions or config constants"
-                    className="bg-[#0A1628]/45 border border-[#1A3A5C]/50 rounded p-3 text-xs font-mono text-[#2DD4BF] placeholder-[#3D6478] outline-none focus:border-[#4A9EBF] h-[100px] resize-y"
+                    className="bg-apricot-secondary border border-apricot-border rounded p-3 text-xs font-mono text-apricot-accent placeholder-apricot-text-dim outline-none focus:border-apricot-accent h-[100px] resize-y"
                   />
                 </div>
 
@@ -572,13 +579,13 @@ export default function EngineeringLog() {
                   <button
                     type="button"
                     onClick={() => setShowAdminConsole(false)}
-                    className="px-4 py-2 border border-[#1A3A5C]/40 hover:border-[#1A3A5C] text-[#3D6478] hover:text-[#7BA7BC] font-mono text-xs rounded transition-all"
+                    className="px-4 py-2 border border-apricot-border hover:border-apricot-text-dim text-apricot-text-dim hover:text-apricot-text font-mono text-xs rounded transition-all"
                   >
                     DISCARD
                   </button>
                   <button
                     type="submit"
-                    className="px-5 py-2 bg-[#2DD4BF] hover:bg-[#208A7E] text-[#050A14] font-mono text-xs font-bold rounded transition-all flex items-center gap-1.5 cursor-pointer shadow-[0_0_15px_rgba(45,212,191,0.2)]"
+                    className="px-5 py-2 bg-apricot-accent hover:bg-apricot-accent-hover text-white font-mono text-xs font-bold rounded transition-all flex items-center gap-1.5 cursor-pointer shadow-sm"
                   >
                     <Save className="w-4 h-4" />
                     <span>PUBLISH TO BROWSER CACHE</span>
@@ -590,20 +597,20 @@ export default function EngineeringLog() {
           )}
         </AnimatePresence>
 
-        {/* Filter Toolbar (Search input + horizontal tag tabs) */}
-        <div className="flex flex-col lg:flex-row gap-4 items-stretch justify-between mb-8 pb-4 border-b border-[#1A3A5C]/15">
+        {/* Filter Toolbar */}
+        <div className="flex flex-col lg:flex-row gap-4 items-stretch justify-between mb-8 pb-4 border-b border-apricot-border">
           
           {/* Search bar */}
           <div className="relative flex-1 max-w-md select-none">
             <span className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-              <Search className="w-4 h-4 text-[#3D6478]" />
+              <Search className="w-4 h-4 text-apricot-text-dim" />
             </span>
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Filter by keyword (e.g. mutex, Bloom, coordinates...)"
-              className="w-full bg-[#0F1E35]/25 hover:bg-[#0F1E35]/40 border border-[#1A3A5C]/45 rounded-lg pl-10 pr-4 py-2 text-xs font-mono text-[#E8F4FD] placeholder-[#3D6478] outline-none focus:border-[#4A9EBF]/60 focus:ring-1 focus:ring-[#4A9EBF]/30 transition-all"
+              className="w-full bg-apricot-card hover:bg-apricot-bg border border-apricot-border rounded pl-10 pr-4 py-2 text-xs font-mono text-apricot-text placeholder-apricot-text-dim outline-none focus:border-apricot-accent focus:ring-1 focus:ring-apricot-accent/20 transition-all"
             />
           </div>
 
@@ -613,10 +620,10 @@ export default function EngineeringLog() {
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3 py-1.5 rounded-md font-mono text-[9px] font-bold border whitespace-nowrap transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded font-mono text-[9px] font-bold border whitespace-nowrap transition-all cursor-pointer ${
                   selectedCategory === cat
-                    ? "bg-[#0F1E35]/90 border-[#2DD4BF] text-[#2DD4BF]"
-                    : "bg-[#050A14]/35 border-[#1A3A5C]/35 text-[#3D6478] hover:text-[#7BA7BC] hover:border-[#4A9EBF]/45"
+                    ? "bg-apricot-accent border-apricot-accent text-white"
+                    : "bg-apricot-card border-apricot-border text-apricot-text-muted hover:text-apricot-text hover:border-apricot-accent"
                 }`}
               >
                 {cat.toUpperCase()}
@@ -626,13 +633,13 @@ export default function EngineeringLog() {
 
         </div>
 
-        {/* 2-Column Grid Layout: Feed Entries Lists vs Expanded Monospace Console Reader */}
+        {/* 2-Column Grid Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           
-          {/* Left: Interactive feeds (7 columns if reading, 12 if no log active) */}
+          {/* Left: Interactive feeds */}
           <div className={`${activeReadLog ? "lg:col-span-6" : "lg:col-span-12"} space-y-4 text-left transition-all duration-300`}>
             
-            <div className="flex items-center justify-between font-mono text-[9px] text-[#3D6478] select-none uppercase tracking-wider mb-2">
+            <div className="flex items-center justify-between font-mono text-[9px] text-apricot-text-dim select-none uppercase tracking-wider mb-2">
               <span>{filteredLogs.length} dynamic results loaded</span>
               <span>TTY::OUTPUT_GATEWAY</span>
             </div>
@@ -646,30 +653,31 @@ export default function EngineeringLog() {
                     <div
                       key={log.id}
                       onClick={() => setActiveReadLog(log)}
-                      className={`glass-panel p-5 rounded-xl border transition-all duration-300 cursor-pointer text-left relative overflow-hidden flex flex-col justify-between h-full group ${
+                      className={`premium-card p-5 rounded border transition-all duration-300 cursor-pointer text-left relative overflow-hidden flex flex-col justify-between h-full group min-w-0 ${
                         isActive
-                          ? "bg-[#0F1E35]/65 border-[#2DD4BF] shadow-[0_0_20px_rgba(45,212,191,0.06)]"
-                          : "bg-[#0F1E35]/25 border-[#1A3A5C]/35 hover:border-[#4A9EBF]/50 hover:bg-[#0F1E35]/40"
+                          ? "bg-apricot-card border-apricot-accent shadow-sm"
+                          : "bg-apricot-card border-apricot-border hover:border-apricot-accent"
                       }`}
+                      style={{ wordBreak: "break-word" }}
                     >
                       <div>
                         {/* Upper row parameters */}
-                        <div className="flex items-center justify-between text-[9px] font-mono mb-3">
-                          <span className="text-[#2DD4BF] font-extrabold uppercase">
+                        <div className="flex items-center justify-between text-[9px] font-mono mb-3 select-none">
+                          <span className="text-apricot-accent font-extrabold uppercase tracking-wider">
                             {log.category}
                           </span>
                           
                           <div className="flex items-center gap-2">
-                            <span className="text-[#3D6478] flex items-center gap-1">
+                            <span className="text-apricot-text-muted flex items-center gap-1">
                               <Clock className="w-3 h-3" />
                               {log.readingTime}
                             </span>
                             <span className={`px-1.5 py-0.2 rounded font-semibold text-[8px] border shrink-0 ${
                               log.technicalDepth === "Critical Principal"
-                                ? "bg-red-950/15 border-red-500/25 text-red-400"
+                                ? "bg-red-50 border-red-200 text-red-800"
                                 : log.technicalDepth === "Extremely High"
-                                ? "bg-amber-950/15 border-amber-500/25 text-amber-400"
-                                : "bg-blue-950/15 border-blue-500/25 text-[#4A9EBF]"
+                                ? "bg-amber-50 border-amber-200 text-amber-800"
+                                : "bg-apricot-secondary border-apricot-border text-apricot-accent"
                             }`}>
                               {log.technicalDepth.toUpperCase()}
                             </span>
@@ -677,41 +685,41 @@ export default function EngineeringLog() {
                         </div>
 
                         {/* Title Header */}
-                        <h3 className="font-syne font-extrabold text-[15px] sm:text-base text-[#E8F4FD] group-hover:text-[#2DD4BF] tracking-tight leading-snug transition-colors">
+                        <h3 className="font-sans font-bold text-base text-apricot-text group-hover:text-apricot-accent tracking-tight leading-snug transition-colors">
                           {log.title}
                         </h3>
 
                         {/* Summary */}
-                        <p className="font-sans text-xs text-[#7BA7BC] mt-2.5 leading-relaxed">
+                        <p className="font-sans text-xs text-apricot-text-muted mt-2.5 leading-relaxed">
                           {log.summary}
                         </p>
                       </div>
 
                       {/* Lower metrics row */}
-                      <div className="flex flex-wrap items-center justify-between gap-3 mt-5 pt-3 border-t border-[#1A3A5C]/15">
-                        <div className="flex items-center mt-1 gap-2.5">
-                          <span className="font-mono text-[9px] text-[#3D6478] uppercase">
-                            BLOCK-DATE: <strong className="text-[#7BA7BC]">{log.date}</strong>
+                      <div className="flex flex-wrap items-center justify-between gap-3 mt-5 pt-3 border-t border-apricot-border">
+                        <div className="flex items-center mt-1 gap-2.5 font-mono text-[9px] text-apricot-text-dim">
+                          <span>
+                            BLOCK-DATE: <strong className="text-apricot-text font-medium">{log.date}</strong>
                           </span>
-                          <span className="font-mono text-[9px] text-[#3D6478] uppercase">
-                            WRITER: <strong className="text-[#7BA7BC]">{log.author}</strong>
+                          <span>
+                            WRITER: <strong className="text-apricot-text font-medium">{log.author}</strong>
                           </span>
                         </div>
 
-                        <div className="flex items-center gap-1.5 mt-1">
+                        <div className="flex items-center gap-1.5 mt-1 select-none">
                           {log.id.startsWith("custom") && (
                             <button
                               onClick={(e) => handleDeleteLog(log.id, e)}
-                              className="p-1 text-[#3D6478] hover:text-red-400 bg-red-950/10 hover:bg-red-950/30 border border-transparent hover:border-red-500/20 rounded transition-all"
+                              className="p-1 text-apricot-text-dim hover:text-red-750 bg-red-50 hover:bg-red-100 border border-transparent hover:border-red-200 rounded transition-all"
                               title="Delete local post"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>
                           )}
                           
-                          <div className="flex items-center gap-0.5 font-mono text-[10px] text-[#2DD4BF] font-extrabold group-hover:text-[#E8F4FD] transition-colors pl-1">
-                            <span>INSPECT</span>
-                            <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                          <div className="flex items-center gap-0.5 font-mono text-[10px] text-apricot-accent font-bold group-hover:translate-x-0.5 transition-transform pl-1">
+                            <span>READ REGISTER</span>
+                            <ChevronRight className="w-3.5 h-3.5" />
                           </div>
                         </div>
                       </div>
@@ -721,20 +729,20 @@ export default function EngineeringLog() {
                 })}
               </div>
             ) : (
-              <div className="glass-panel py-16 text-center border border-[#1A3A5C]/25 rounded-2xl bg-[#050A14]/30 select-none">
-                <AlertTriangle className="w-6 h-6 text-amber-500 mx-auto mb-3 opacity-65" />
-                <span className="font-mono text-xs font-bold text-[#E8F4FD] uppercase">
-                  No Matching Log Registers Found
+              <div className="premium-card py-16 text-center border border-apricot-border rounded bg-apricot-card select-none">
+                <AlertTriangle className="w-6 h-6 text-apricot-accent mx-auto mb-3 opacity-65" />
+                <span className="font-mono text-xs font-bold text-apricot-text uppercase">
+                  No Matching Journal Lists Located
                 </span>
-                <p className="font-sans text-xs text-[#7BA7BC] mt-1 max-w-sm mx-auto">
-                  Adjust your global keyphrase criteria or select another structural category tab above to fetch older diagnostic records.
+                <p className="font-sans text-xs text-apricot-text-muted mt-1 max-w-sm mx-auto">
+                  Adjust your search inputs or toggle different tabs above to retrieve indexed reports.
                 </p>
               </div>
             )}
 
           </div>
 
-          {/* Right: Embedded system reading terminal console (6 columns - active on select) */}
+          {/* Right: Embedded system reading terminal console (ivory parchment design) */}
           <AnimatePresence>
             {activeReadLog && (
               <motion.div
@@ -743,69 +751,122 @@ export default function EngineeringLog() {
                 exit={{ opacity: 0, x: 15 }}
                 className="lg:col-span-6 flex flex-col h-full text-left"
               >
-                <div className="glass-panel bg-[#050A14] border border-[#2DD4BF]/45 rounded-xl p-5 flex flex-col justify-between h-full relative overflow-hidden shadow-[0_0_30px_rgba(45,212,191,0.03)] min-h-[500px]">
+                <div className={`premium-card p-6 flex flex-col justify-between h-full relative overflow-hidden min-h-[500px] transition-all duration-300 ${
+                  isPaperDark 
+                    ? "bg-[#1E1610] border-[#4A3C34] text-[#FAF5EE]" 
+                    : "bg-[#FFFDF9] border-apricot-accent text-apricot-text-muted"
+                }`}>
                   
-                  {/* Decorative neon warning label top */}
-                  <div className="absolute top-0 left-0 w-3 h-3 border-l border-t border-[#2DD4BF]/50 rounded-tl" />
-                  <div className="absolute top-0 right-0 w-3 h-3 border-r border-t border-[#2DD4BF]/50 rounded-tr" />
+                  <div className={`absolute top-0 left-0 w-3 h-3 border-l border-t rounded-tl transition-colors ${
+                    isPaperDark ? "border-[#B8436E]/45" : "border-apricot-accent/45"
+                  }`} />
+                  <div className={`absolute top-0 right-0 w-3 h-3 border-r border-t rounded-tr transition-colors ${
+                    isPaperDark ? "border-[#B8436E]/45" : "border-apricot-accent/45"
+                  }`} />
 
                   <div>
                     {/* Header bar controls */}
-                    <div className="flex items-center justify-between font-mono text-[9px] text-[#3D6478] border-b border-[#1A3A5C]/25 pb-3 mb-4 select-none">
-                      <span className="flex items-center gap-1.5 text-[#2DD4BF] font-extrabold uppercase animate-pulse">
+                    <div className={`flex items-center justify-between font-mono text-[9px] border-b pb-3 mb-4 select-none transition-colors ${
+                      isPaperDark ? "border-[#4A3C34]/80 text-[#B0A090]" : "border-apricot-border text-apricot-text-dim"
+                    }`}>
+                      <span className={`flex items-center gap-1.5 font-extrabold uppercase animate-pulse transition-colors ${
+                        isPaperDark ? "text-[#E66E90]" : "text-apricot-accent"
+                      }`}>
                         <Activity className="w-3.5 h-3.5" />
-                        MONOSPACE SYSTEM LOG READOUT
+                        ACTIVE JOURNAL AUDIT VIEWPORT
                       </span>
                       
-                      <button
-                        onClick={() => setActiveReadLog(null)}
-                        className="px-1.5 py-0.5 bg-[#0F1E35] border border-[#1A3A5C] text-[#7BA7BC] hover:text-[#E8F4FD] rounded transition-all flex items-center gap-0.5 cursor-pointer text-[8px]"
-                      >
-                        [CLOSE CONSOLE]
-                      </button>
+                      <div className="flex items-center gap-1.5">
+                        {/* Reading Mode Toggle Button */}
+                        <button
+                          type="button"
+                          onClick={togglePaperDark}
+                          className={`px-2 py-0.5 border rounded transition-all flex items-center gap-1 cursor-pointer text-[8px] font-mono font-bold ${
+                            isPaperDark
+                              ? "bg-[#2D1F17] border-[#4A3C34] text-[#E66E90] hover:text-[#FF9EAA]"
+                              : "bg-apricot-secondary border-apricot-border text-apricot-text-dim hover:text-apricot-text"
+                          }`}
+                          title="Toggle Reading Mode (Paper-Dark Contrast Theme)"
+                        >
+                          {isPaperDark ? <Sun className="w-2.5 h-2.5" /> : <Moon className="w-2.5 h-2.5" />}
+                          <span>READING MODE: {isPaperDark ? "DARK" : "LIGHT"}</span>
+                        </button>
+
+                        <button
+                          onClick={() => setActiveReadLog(null)}
+                          className={`px-1.5 py-0.5 border rounded transition-all flex items-center gap-0.5 cursor-pointer text-[8px] font-mono ${
+                            isPaperDark
+                              ? "bg-[#2D1F17] border-[#4A3C34] text-[#FAF5EE] hover:text-[#FEFCF8]"
+                              : "bg-apricot-secondary border-apricot-border text-apricot-text-dim hover:text-apricot-text"
+                          }`}
+                        >
+                          [CLOSE CONSOLE]
+                        </button>
+                      </div>
                     </div>
 
                     {/* Metadata summary */}
-                    <div className="bg-[#0A1628]/40 border border-[#1A3A5C]/20 rounded-lg p-3.5 mb-5 font-mono text-[9px] space-y-1.5 text-left relative select-none">
+                    <div className={`border rounded p-3.5 mb-5 font-mono text-[9px] space-y-1.5 text-left relative select-none transition-colors ${
+                      isPaperDark 
+                        ? "bg-[#251C15] border-[#4A3C34]" 
+                        : "bg-apricot-secondary/40 border-apricot-border"
+                    }`}>
                       <div className="flex items-center gap-2 text-[10px]">
-                        <span className="text-[#E8F4FD] font-extrabold uppercase">
+                        <span className={`font-bold uppercase leading-snug transition-colors ${
+                          isPaperDark ? "text-[#FEFCF8]" : "text-apricot-text"
+                        }`}>
                           {activeReadLog.title}
                         </span>
                       </div>
-                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1.5 text-[#7BA7BC] border-t border-[#1A3A5C]/15 mt-1.5">
-                        <span>WRITER: <strong className="text-[#2DD4BF]">{activeReadLog.author}</strong></span>
-                        <span>DATE: <strong className="text-[#E8F4FD]">{activeReadLog.date}</strong></span>
-                        <span>DEPTH: <strong className="text-amber-400">{activeReadLog.technicalDepth}</strong></span>
+                      <div className={`flex flex-wrap items-center gap-x-4 gap-y-1 pt-1.5 border-t mt-1.5 font-medium transition-colors ${
+                        isPaperDark ? "border-[#4A3C34]/60 text-[#FAF5EE]" : "border-apricot-border text-apricot-text-muted"
+                      }`}>
+                        <span>WRITER: <strong className={`transition-colors ${isPaperDark ? "text-[#E66E90] font-bold" : "text-apricot-accent font-bold"}`}>{activeReadLog.author}</strong></span>
+                        <span>DATE: <strong className={`transition-colors ${isPaperDark ? "text-[#FEFCF8]" : "text-apricot-text"}`}>{activeReadLog.date}</strong></span>
+                        <span>DEPTH: <strong className={`transition-colors ${isPaperDark ? "text-[#E66E90]" : "text-apricot-accent"}`}>{activeReadLog.technicalDepth}</strong></span>
                       </div>
                     </div>
 
-                    {/* Article Body monospaced printing block with side line counters */}
-                    <div className="relative font-mono text-[11px] leading-relaxed text-[#7BA7BC] max-h-[380px] overflow-y-auto pr-2 overflow-x-hidden space-y-4">
+                    {/* Article Body monospaced printing block */}
+                    <div className={`relative font-mono text-[11px] leading-relaxed max-h-[380px] overflow-y-auto pr-2 overflow-x-hidden space-y-4 ${
+                      isPaperDark ? "text-[#FAF5EE]" : "text-apricot-text-muted"
+                    }`}>
                       
-                      {/* Detailed print split */}
                       {activeReadLog.content.split("\n\n").map((chunk, idx) => {
                         // Header tags
                         if (chunk.startsWith("###")) {
                           return (
-                            <h4 key={idx} className="font-syne font-extrabold text-xs text-[#E8F4FD] uppercase tracking-wide border-l-2 border-[#2DD4BF] pl-2 mt-4">
+                            <h4 key={idx} className={`font-sans font-bold text-xs uppercase tracking-wide border-l-2 pl-2 mt-4 transition-colors ${
+                              isPaperDark
+                                ? "text-[#FEFCF8] border-[#E66E90]"
+                                : "text-apricot-text border-apricot-accent"
+                            }`}>
                               {chunk.replace("###", "").trim()}
                             </h4>
                           );
                         }
 
                         // Code logs blocks
-                        if (chunk.startsWith("```")) {
+                        if (chunk.trim().startsWith("```")) {
                           const codeLines = chunk.replace(/```[a-z]*/g, "").trim();
                           return (
-                            <div key={idx} className="bg-[#02060F] p-3 rounded border border-[#1A3A5C]/40 text-[#2DD4BF] overflow-x-auto text-[10px] relative select-text leading-tight group">
-                              <span className="absolute top-1 right-2 text-[7.5px] text-[#3D6478] font-bold uppercase select-none">CODE DEPLOY PATCH</span>
+                            <div key={idx} className={`p-3 rounded border overflow-x-auto text-[10px] relative select-text leading-tight group font-mono transition-colors ${
+                              isPaperDark
+                                ? "bg-[#130D08] border-[#4A3C34] text-[#FAF5EE]"
+                                : "bg-apricot-secondary border border-apricot-border text-apricot-text"
+                            }`}>
+                              <span className={`absolute top-1 right-2 text-[7.5px] font-bold uppercase select-none transition-colors ${
+                                isPaperDark ? "text-[#B0A090]" : "text-apricot-text-dim"
+                              }`}>CODE DEPLOY PATCH</span>
                               <pre className="m-0 font-mono">{codeLines}</pre>
                             </div>
                           );
                         }
 
                         return (
-                          <p key={idx} className="text-[#7BA7BC] whitespace-pre-line text-left leading-relaxed">
+                          <p key={idx} className={`whitespace-pre-line text-left leading-relaxed font-sans text-xs transition-colors ${
+                            isPaperDark ? "text-[#FAF5EE]" : "text-apricot-text-muted"
+                          }`}>
                             {chunk}
                           </p>
                         );
@@ -813,39 +874,55 @@ export default function EngineeringLog() {
 
                       {/* Display snippet helper block if present */}
                       {activeReadLog.codeSnippet && !activeReadLog.content.includes(activeReadLog.codeSnippet) && (
-                        <div className="mt-4 pt-4 border-t border-[#1A3A5C]/15">
-                          <span className="font-sans text-[8.5px] text-[#3D6478] uppercase font-bold tracking-wider block mb-1.5">INTEGRATION CONSOLE REFERENCE</span>
-                          <div className="bg-[#02060F] p-3 rounded border border-[#1A3A5C]/30 text-[#2DD4BF] overflow-x-auto text-[10.5px] relative select-text leading-tight">
+                        <div className={`mt-4 pt-4 border-t transition-colors ${
+                          isPaperDark ? "border-[#4A3C34]" : "border-apricot-border"
+                        }`}>
+                          <span className={`font-mono text-[8.5px] uppercase font-bold tracking-wider block mb-1.5 select-none transition-colors ${
+                            isPaperDark ? "text-[#B0A090]" : "text-apricot-text-dim"
+                          }`}>INTEGRATION CONSOLE REFERENCE</span>
+                          <div className={`p-3 rounded border overflow-x-auto text-[10px] relative select-text leading-tight font-mono transition-colors ${
+                            isPaperDark
+                              ? "bg-[#130D08] border-[#4A3C34] text-[#FAF5EE]"
+                              : "bg-apricot-secondary border border-apricot-border text-apricot-text"
+                          }`}>
                             <pre className="font-mono m-0">{activeReadLog.codeSnippet}</pre>
                           </div>
                         </div>
                       )}
-
                     </div>
 
                     {/* Active Hazards Risk Map list */}
-                    <div className="mt-6 pt-4 border-t border-[#1A3A5C]/25 text-left">
-                      <span className="font-mono text-[8.5px] text-[#3D6478] uppercase font-bold block mb-2 select-none">
-                        ➔ SECURITY HAZARD & RISK PARAMETERS REGISTRY
+                    <div className={`mt-6 pt-4 border-t text-left transition-colors ${
+                      isPaperDark ? "border-[#4A3C34]" : "border-apricot-border"
+                    }`}>
+                      <span className={`font-mono text-[8px] uppercase font-bold block mb-2 select-none transition-colors ${
+                        isPaperDark ? "text-[#B0A090]" : "text-apricot-text-dim"
+                      }`}>
+                        ➔ COMPLIANCE INCIDENT RISKS PARAMETERS INDEX
                       </span>
                       <div className="flex flex-wrap gap-1.5 select-none">
                         {activeReadLog.hazards.map((haz, hidx) => (
                           <span
                             key={hidx}
-                            className="px-2 py-0.5 bg-red-950/20 border border-red-500/25 text-red-400 font-mono text-[8.5px] font-semibold rounded"
+                            className={`px-2 py-0.5 border font-mono text-[8.5px] font-semibold rounded transition-colors ${
+                              isPaperDark
+                                ? "bg-[#331C15] border-[#5E2B20] text-[#FFC4C4]"
+                                : "bg-red-50 border-red-200 text-red-800"
+                            }`}
                           >
                             ⚠️ {haz}
                           </span>
                         ))}
                       </div>
                     </div>
-
                   </div>
 
-                  {/* Closing line metadata benchmarks */}
-                  <div className="mt-8 pt-4 border-t border-[#1A3A5C]/20 flex items-center justify-between font-mono text-[8.5px] text-[#3D6478] select-none">
-                    <span>SECURITY BENCHMARK: ISO/IEC 27001 RECONCILED</span>
-                    <span>MD5::CHECKSUM_MATCH</span>
+                  {/* Closing line benchmarks */}
+                  <div className={`mt-8 pt-4 border-t flex items-center justify-between font-mono text-[8.5px] select-none uppercase transition-colors ${
+                    isPaperDark ? "border-[#4A3C34] text-[#B0A090]" : "border-apricot-border text-apricot-text-dim"
+                  }`}>
+                    <span>SECURITY CRITERIA: OFAC & SECTOR RECONCILED</span>
+                    <span>MD5::PASS_AUDIT</span>
                   </div>
 
                 </div>
@@ -856,7 +933,6 @@ export default function EngineeringLog() {
         </div>
 
       </div>
-
     </section>
   );
 }

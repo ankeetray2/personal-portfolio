@@ -4,8 +4,9 @@
  */
 
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "motion/react";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { motion } from "motion/react";
+import { ArrowUpRight } from "lucide-react";
+import MobileMenu from "./MobileMenu";
 
 export default function Nav() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -31,32 +32,68 @@ export default function Nav() {
     { label: "Contact", href: "#contact" }
   ];
 
+  // Specific 3 links for tablet layout
+  const tabletLinks = [
+    { label: "Work", href: "#projects" },
+    { label: "Stack", href: "#stack" },
+    { label: "Contact", href: "#contact" }
+  ];
+
   return (
     <>
       <nav
         id="top-nav"
-        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
+        className={`fixed top-0 left-0 w-full z-50 overflow-hidden transition-all duration-300 ${
           isScrolled
-            ? "bg-[#050A14]/80 backdrop-blur-xl border-b border-[#1A3A5C]/40 py-4"
-            : "bg-transparent border-b border-transparent py-6"
+            ? "bg-apricot-bg/95 backdrop-blur-md border-b border-apricot-border h-14 sm:h-16"
+            : "bg-transparent border-b border-transparent h-14 sm:h-16"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-          {/* Logo / Name */}
-          <a
-            href="#"
-            className="font-syne font-bold text-base tracking-tight text-[#E8F4FD] transition-colors hover:text-[#4A9EBF] focus-ring rounded"
-          >
-            Ankit Sharma
-          </a>
+        <div className="max-w-[1280px] mx-auto w-full h-full px-5 sm:px-6 flex items-center justify-between">
+          
+          {/* Nav Left - Logo and optional subtitle / pill */}
+          <div className="flex items-center gap-3 flex-shrink-0 whitespace-nowrap overflow-hidden">
+            <a
+              href="#"
+              className="font-serif font-bold text-base sm:text-lg tracking-tight text-apricot-text transition-colors hover:text-apricot-accent focus-ring rounded"
+            >
+              Ankit Sharma
+            </a>
+            
+            {/* Engineer · Builder subtitle: hide < 900px */}
+            <span className="hidden min-[900px]:inline font-mono text-[9px] uppercase tracking-widest text-apricot-text-dim border-l border-apricot-border pl-2.5 whitespace-nowrap">
+              Engineer · Builder
+            </span>
 
-          {/* Desktop Nav Items */}
-          <div className="hidden md:flex items-center gap-8">
+            {/* "Open to Work" pill: hide < 1024px */}
+            <div className="hidden lg:flex items-center gap-1.5 bg-green-50 text-[10px] text-green-700 font-mono px-2 py-0.5 rounded border border-green-200/60 uppercase tracking-wider whitespace-nowrap">
+              <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
+              Open to Work
+            </div>
+          </div>
+
+          {/* Nav Center/Right - desktop and tablet links */}
+          
+          {/* Tablet Only Links (640px to 1023px) */}
+          <div className="hidden sm:max-lg:flex items-center gap-6 whitespace-nowrap">
+            {tabletLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="relative font-mono text-[11px] uppercase tracking-wider text-apricot-text-muted hover:text-apricot-text transition-colors py-1 focus-ring rounded"
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+
+          {/* Desktop Only Links (>= 1024px) */}
+          <div className="hidden lg:flex items-center gap-6 xl:gap-8 whitespace-nowrap">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="relative font-sans text-sm text-[#7BA7BC] hover:text-[#E8F4FD] transition-colors py-1 duration-200 focus-ring rounded"
+                className="relative font-mono text-xs uppercase tracking-wider text-apricot-text-muted hover:text-apricot-text transition-colors py-1 duration-200 focus-ring rounded"
                 onMouseEnter={() => setHoveredLink(link.href)}
                 onMouseLeave={() => setHoveredLink(null)}
               >
@@ -64,7 +101,7 @@ export default function Nav() {
                 {hoveredLink === link.href && (
                   <motion.span
                     layoutId="nav-underline"
-                    className="absolute bottom-0 left-0 w-full h-[2px] bg-[#4A9EBF]"
+                    className="absolute bottom-0 left-0 w-full h-[1px] bg-apricot-accent"
                     transition={{ type: "spring", stiffness: 300, damping: 30 }}
                   />
                 )}
@@ -72,74 +109,38 @@ export default function Nav() {
             ))}
           </div>
 
-          {/* GitHub CTA Web */}
-          <div className="hidden md:block">
+          {/* GitHub CTA on right - Desktop only */}
+          <div className="hidden lg:block whitespace-nowrap flex-shrink-0">
             <a
               href="https://github.com/ankitsharma706"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1 font-mono text-xs text-[#E8F4FD] bg-[#0F1E35] hover:bg-[#1A3A5C] px-4 py-2 border border-[#1A3A5C] hover:border-[#4A9EBF] rounded-lg transition-all focus-ring"
+              className="flex items-center gap-1 font-mono text-xs text-apricot-text bg-apricot-card hover:bg-apricot-secondary px-3.5 py-1.5 border border-apricot-border hover:border-apricot-accent rounded transition-all focus-ring"
             >
-              GitHub <ArrowUpRight className="w-3.5 h-3.5 text-[#4A9EBF]" />
+              GitHub <ArrowUpRight className="w-3.5 h-3.5 text-apricot-accent" />
             </a>
           </div>
 
-          {/* Hamburger trigger */}
+          {/* Mobile Hamburger Menu button - Hidden on Tablet & Desktop (>= 640px) */}
           <button
-            id="mobile-menu-toggle"
-            aria-label="Toggle navigation menu"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden text-[#7BA7BC] hover:text-[#E8F4FD] hover:bg-[#0F1E35] p-2 rounded-lg transition-colors focus-ring"
+            onClick={() => setMobileMenuOpen(true)}
+            className="sm:hidden flex flex-col justify-center items-center w-11 h-11 gap-[5px] focus-visible:outline-2 focus-visible:outline-apricot-accent cursor-pointer"
+            aria-label="Open navigation menu"
+            aria-expanded={mobileMenuOpen}
           >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            <span className="w-6 h-[1.5px] bg-[#1E1610] transition-transform" />
+            <span className="w-6 h-[1.5px] bg-[#1E1610] transition-transform" />
+            <span className="w-6 h-[1.5px] bg-[#1E1610] transition-transform" />
           </button>
         </div>
       </nav>
 
-      {/* Mobile Menu Fullscreen Overlay */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            id="mobile-nav-popup"
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3, ease: "easeOut" }}
-            className="fixed inset-0 top-[72px] z-40 bg-[#050A14] flex flex-col justify-between p-8 border-t border-[#1A3A5C]/40 md:hidden overflow-y-auto"
-          >
-            <div className="flex flex-col gap-6 mt-6">
-              {navLinks.map((link, idx) => (
-                <motion.a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: idx * 0.05 }}
-                  className="font-syne font-bold text-2xl text-[#E8F4FD] hover:text-[#4A9EBF] active:text-[#4A9EBF] transition-colors focus-ring"
-                >
-                  {link.label}
-                </motion.a>
-              ))}
-            </div>
-
-            <div className="flex flex-col gap-4 border-t border-[#1A3A5C]/30 pt-8 mt-12 mb-6">
-              <a
-                href="https://github.com/ankitsharma706"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 font-mono text-sm text-[#E8F4FD] bg-[#0F1E35] hover:bg-[#1A3A5C] px-5 py-3.5 border border-[#1A3A5C] rounded-xl transition-all"
-              >
-                Launch GitHub Workspace <ArrowUpRight className="w-4 h-4 text-[#4A9EBF]" />
-              </a>
-
-              <div className="text-center font-mono text-[10px] text-[#3D6478]">
-                LATENCY ACCELERATOR · BHUBANESWAR
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Shared Mobile Menu Overlay component */}
+      <MobileMenu
+        isOpen={mobileMenuOpen}
+        setIsOpen={setMobileMenuOpen}
+        navLinks={navLinks}
+      />
     </>
   );
 }

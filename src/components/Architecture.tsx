@@ -5,7 +5,7 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Network, Database, Shield, Radio, Activity, Cpu, Sparkles } from "lucide-react";
+import { Network, Shield, Cpu } from "lucide-react";
 
 interface NodeSpec {
   id: string;
@@ -271,44 +271,48 @@ export default function Architecture() {
   return (
     <section
       id="architecture"
-      className="bg-[#050A14] py-24 relative overflow-hidden"
+      className="bg-apricot-secondary/30 py-24 relative overflow-hidden border-t border-apricot-border"
     >
       <div className="max-w-7xl mx-auto px-6">
         
         {/* Header Title */}
-        <div className="flex flex-col items-center text-center mb-16">
-          <span className="font-mono text-[11px] font-bold text-[#4A9EBF] tracking-[0.25em] uppercase">
+        <div className="flex flex-col items-center text-center mb-16 select-none">
+          <span className="font-mono text-[11px] font-bold text-apricot-accent tracking-[0.25em] uppercase">
             // COMPONENT SYSTEM DESIGN
           </span>
-          <h2 className="font-syne font-extrabold text-[#E8F4FD] text-3xl sm:text-4xl mt-3">
+          <h2 
+            className="font-serif italic font-medium text-apricot-text mt-3"
+            style={{ fontSize: "clamp(28px, 5vw, 48px)", lineHeight: "1.15" }}
+          >
             How the Systems Connect.
           </h2>
-          <p className="font-sans text-xs sm:text-sm text-[#7BA7BC] mt-2 max-w-lg">
+          <p className="font-sans text-xs sm:text-sm text-apricot-text-muted mt-2 max-w-lg leading-relaxed">
             Surgical mapping of event loops, compliance checkers, and high-frequency streaming layers. Hover over any system node to examine live specifications.
           </p>
+          <hr className="w-12 h-px border-none bg-apricot-border mt-4 mx-auto" />
         </div>
 
         {/* Diagrams side-by-side layout */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
           
           {/* DIAGRAM A - Compliant DeFi Banking Gateway */}
-          <div className="glass-panel p-6 bg-[#0F1E35]/40 border border-[#1A3A5C]/45 flex flex-col justify-between h-full hover:border-[#4A9EBF]/40 transition-colors duration-300 relative group">
+          <div className="premium-card p-6 bg-apricot-card border border-apricot-border/80 flex flex-col justify-between h-full hover:border-apricot-accent/40 rounded transition-colors duration-300 relative group shadow-sm">
             
             {/* Diagram Title Header */}
-            <div className="flex items-center justify-between border-b border-[#1A3A5C]/30 pb-4 mb-6">
+            <div className="flex items-center justify-between border-b border-apricot-border/40 pb-4 mb-6 select-none">
               <div className="flex items-center gap-2">
-                <Shield className="w-4 h-4 text-[#2DD4BF]" />
-                <span className="font-mono text-[11px] font-bold text-[#E8F4FD] tracking-wider uppercase">
+                <Shield className="w-4 h-4 text-apricot-accent" />
+                <span className="font-mono text-[11px] font-bold text-apricot-text tracking-wider uppercase">
                   pipeline_A: COMPLIANT DEFI GATEWAY
                 </span>
               </div>
-              <span className="font-mono text-[9px] text-[#3D6478]">v1.44 // LEDGER</span>
+              <span className="font-mono text-[9px] text-apricot-text-dim">v1.44 // LEDGER</span>
             </div>
 
             {/* SVG Interactive Canvas */}
-            <div className="w-full h-72 rounded-lg bg-[#02060F]/90 border border-[#1A3A5C]/50 flex items-center justify-center relative p-4 transition-all duration-300">
+            <div className="w-full h-72 rounded bg-apricot-secondary/20 border border-apricot-border/60 flex items-center justify-center relative p-4 transition-all duration-300 shadow-inner">
               
-              <svg className="w-full h-full text-[#4A9EBF]" viewBox="0 0 460 240">
+              <svg className="w-full h-full text-apricot-accent" viewBox="0 0 460 240">
                 {/* SVG Style definitions for moving data packets along paths */}
                 <defs>
                   <style>{`
@@ -317,13 +321,13 @@ export default function Architecture() {
                       100% { stroke-dashoffset: 0; }
                     }
                     .animated-flow {
-                      stroke: #2DD4BF;
+                      stroke: #B8436E;
                       stroke-width: 1.5;
                       stroke-dasharray: 6, 6;
                       animation: pulsePacket 4s linear infinite;
                     }
                     .animated-flow-slow {
-                      stroke: #4A9EBF;
+                      stroke: #C4604A;
                       stroke-width: 1.2;
                       stroke-dasharray: 8, 8;
                       animation: pulsePacket 6s linear infinite;
@@ -335,13 +339,13 @@ export default function Architecture() {
                 <path d="M 100 40 L 175 40" fill="none" className="animated-flow" />
                 <path d="M 265 40 L 335 40" fill="none" className="animated-flow-slow" />
                 
-                <path d="M 60 55 L 60 115" fill="none" stroke="rgba(74, 158, 191, 0.3)" strokeWidth="1.2" />
-                <path d="M 380 55 L 380 115" fill="none" stroke="rgba(74, 158, 191, 0.3)" strokeWidth="1.2" />
+                <path d="M 60 55 L 60 115" fill="none" stroke="rgba(184, 67, 110, 0.15)" strokeWidth="1.2" />
+                <path d="M 380 55 L 380 115" fill="none" stroke="rgba(184, 67, 110, 0.15)" strokeWidth="1.2" />
 
                 <path d="M 105 130 L 175 130" fill="none" className="animated-flow" />
                 <path d="M 265 130 L 335 130" fill="none" className="animated-flow" />
 
-                <path d="M 60 145 L 95 190" fill="none" stroke="rgba(74, 158, 191, 0.3)" strokeWidth="1.2" />
+                <path d="M 60 145 L 95 190" fill="none" stroke="rgba(184, 67, 110, 0.15)" strokeWidth="1.2" />
                 <path d="M 195 200 L 255 200" fill="none" className="animated-flow" />
 
                 {/* Interactive Node SVG Wrapper Groups */}
@@ -353,16 +357,16 @@ export default function Architecture() {
                   onMouseLeave={() => setHoveredNodeA(null)}
                 >
                   <rect 
-                    x="20" y="25" width="80" height="30" rx="4" 
-                    fill="#0F1E35" 
-                    stroke={hoveredNodeA?.id === "wallet" ? "#2DD4BF" : "#1A3A5C"} 
+                    x="20" y="25" width="80" height="30" rx="2" 
+                    fill="#FEFCF8" 
+                    stroke={hoveredNodeA?.id === "wallet" ? "#B8436E" : "#E0D0BE"} 
                     strokeWidth={hoveredNodeA?.id === "wallet" ? "1.5" : "1.2"} 
                     className="transition-all duration-200"
                   />
                   <text 
                     x="60" y="43" textAnchor="middle" 
-                    fill={hoveredNodeA?.id === "wallet" ? "#2DD4BF" : "#E8F4FD"} 
-                    fontFamily="JetBrains Mono" fontSize="8" fontWeight="bold"
+                    fill={hoveredNodeA?.id === "wallet" ? "#B8436E" : "#1E1610"} 
+                    fontFamily="DM Mono" fontSize="8" fontWeight="bold"
                     className="transition-all duration-200"
                   >Wallet</text>
                 </g>
@@ -374,16 +378,16 @@ export default function Architecture() {
                   onMouseLeave={() => setHoveredNodeA(null)}
                 >
                   <rect 
-                    x="175" y="25" width="90" height="30" rx="4" 
-                    fill="#0F1E35" 
-                    stroke={hoveredNodeA?.id === "kyc" ? "#2DD4BF" : "#2DD4BF"} 
+                    x="175" y="25" width="90" height="30" rx="2" 
+                    fill="#FEFCF8" 
+                    stroke={hoveredNodeA?.id === "kyc" ? "#B8436E" : "#B8436E"} 
                     strokeWidth={hoveredNodeA?.id === "kyc" ? "1.8" : "1.2"} 
                     className="transition-all duration-200 opacity-90"
                   />
                   <text 
                     x="220" y="43" textAnchor="middle" 
-                    fill={hoveredNodeA?.id === "kyc" ? "#E8F4FD" : "#E8F4FD"} 
-                    fontFamily="JetBrains Mono" fontSize="8" fontWeight="bold"
+                    fill={hoveredNodeA?.id === "kyc" ? "#1E1610" : "#1E1610"} 
+                    fontFamily="DM Mono" fontSize="8" fontWeight="bold"
                     className="transition-all duration-200"
                   >KYC/AML Layer</text>
                 </g>
@@ -395,16 +399,16 @@ export default function Architecture() {
                   onMouseLeave={() => setHoveredNodeA(null)}
                 >
                   <rect 
-                    x="335" y="25" width="90" height="30" rx="4" 
-                    fill="#0F1E35" 
-                    stroke={hoveredNodeA?.id === "ofac" ? "#2DD4BF" : "#1A3A5C"} 
+                    x="335" y="25" width="90" height="30" rx="2" 
+                    fill="#FEFCF8" 
+                    stroke={hoveredNodeA?.id === "ofac" ? "#B8436E" : "#E0D0BE"} 
                     strokeWidth={hoveredNodeA?.id === "ofac" ? "1.5" : "1.2"} 
                     className="transition-all duration-200"
                   />
                   <text 
                     x="380" y="43" textAnchor="middle" 
-                    fill={hoveredNodeA?.id === "ofac" ? "#2DD4BF" : "#E8F4FD"} 
-                    fontFamily="JetBrains Mono" fontSize="8" fontWeight="bold"
+                    fill={hoveredNodeA?.id === "ofac" ? "#B8436E" : "#1E1610"} 
+                    fontFamily="DM Mono" fontSize="8" fontWeight="bold"
                     className="transition-all duration-200"
                   >OFAC Check</text>
                 </g>
@@ -416,16 +420,16 @@ export default function Architecture() {
                   onMouseLeave={() => setHoveredNodeA(null)}
                 >
                   <rect 
-                    x="15" y="115" width="90" height="30" rx="4" 
-                    fill="#0F1E35" 
-                    stroke={hoveredNodeA?.id === "contract" ? "#2DD4BF" : "#1A3A5C"} 
+                    x="15" y="115" width="90" height="30" rx="2" 
+                    fill="#FEFCF8" 
+                    stroke={hoveredNodeA?.id === "contract" ? "#B8436E" : "#E0D0BE"} 
                     strokeWidth={hoveredNodeA?.id === "contract" ? "1.5" : "1.2"} 
                     className="transition-all duration-200"
                   />
                   <text 
                     x="60" y="133" textAnchor="middle" 
-                    fill={hoveredNodeA?.id === "contract" ? "#2DD4BF" : "#E8F4FD"} 
-                    fontFamily="JetBrains Mono" fontSize="7" fontWeight="bold"
+                    fill={hoveredNodeA?.id === "contract" ? "#B8436E" : "#1E1610"} 
+                    fontFamily="DM Mono" fontSize="7.5" fontWeight="bold"
                     className="transition-all duration-200"
                   >Smart Contract</text>
                 </g>
@@ -437,16 +441,16 @@ export default function Architecture() {
                   onMouseLeave={() => setHoveredNodeA(null)}
                 >
                   <rect 
-                    x="175" y="115" width="90" height="30" rx="4" 
-                    fill="#0F1E35" 
-                    stroke={hoveredNodeA?.id === "circle" ? "#2DD4BF" : "#2DD4BF"} 
+                    x="175" y="115" width="90" height="30" rx="2" 
+                    fill="#FEFCF8" 
+                    stroke={hoveredNodeA?.id === "circle" ? "#B8436E" : "#B8436E"} 
                     strokeWidth={hoveredNodeA?.id === "circle" ? "1.8" : "1.2"} 
                     className="transition-all duration-200 opacity-90"
                   />
                   <text 
                     x="220" y="133" textAnchor="middle" 
-                    fill={hoveredNodeA?.id === "circle" ? "#E8F4FD" : "#E8F4FD"} 
-                    fontFamily="JetBrains Mono" fontSize="8" fontWeight="bold"
+                    fill={hoveredNodeA?.id === "circle" ? "#1E1610" : "#1E1610"} 
+                    fontFamily="DM Mono" fontSize="8" fontWeight="bold"
                     className="transition-all duration-200"
                   >Circle Web3 API</text>
                 </g>
@@ -458,16 +462,16 @@ export default function Architecture() {
                   onMouseLeave={() => setHoveredNodeA(null)}
                 >
                   <rect 
-                    x="335" y="115" width="90" height="30" rx="4" 
-                    fill="#0F1E35" 
-                    stroke={hoveredNodeA?.id === "bank" ? "#2DD4BF" : "#1A3A5C"} 
+                    x="335" y="115" width="90" height="30" rx="2" 
+                    fill="#FEFCF8" 
+                    stroke={hoveredNodeA?.id === "bank" ? "#B8436E" : "#E0D0BE"} 
                     strokeWidth={hoveredNodeA?.id === "bank" ? "1.5" : "1.2"} 
                     className="transition-all duration-200"
                   />
                   <text 
                     x="380" y="133" textAnchor="middle" 
-                    fill={hoveredNodeA?.id === "bank" ? "#2DD4BF" : "#E8F4FD"} 
-                    fontFamily="JetBrains Mono" fontSize="8" fontWeight="bold"
+                    fill={hoveredNodeA?.id === "bank" ? "#B8436E" : "#1E1610"} 
+                    fontFamily="DM Mono" fontSize="8" fontWeight="bold"
                     className="transition-all duration-200"
                   >Trust Bank</text>
                 </g>
@@ -479,16 +483,16 @@ export default function Architecture() {
                   onMouseLeave={() => setHoveredNodeA(null)}
                 >
                   <rect 
-                    x="95" y="185" width="100" height="30" rx="4" 
-                    fill="#0F1E35" 
-                    stroke={hoveredNodeA?.id === "fincen" ? "#2DD4BF" : "#4A9EBF"} 
+                    x="95" y="185" width="100" height="30" rx="2" 
+                    fill="#FEFCF8" 
+                    stroke={hoveredNodeA?.id === "fincen" ? "#B8436E" : "#E0D0BE"} 
                     strokeWidth={hoveredNodeA?.id === "fincen" ? "1.5" : "1.2"} 
                     className="transition-all duration-200"
                   />
                   <text 
                     x="145" y="203" textAnchor="middle" 
-                    fill={hoveredNodeA?.id === "fincen" ? "#2DD4BF" : "#E8F4FD"} 
-                    fontFamily="JetBrains Mono" fontSize="7" fontWeight="bold"
+                    fill={hoveredNodeA?.id === "fincen" ? "#B8436E" : "#1E1610"} 
+                    fontFamily="DM Mono" fontSize="7.5" fontWeight="bold"
                     className="transition-all duration-200"
                   >FinCEN Monitor</text>
                 </g>
@@ -500,16 +504,16 @@ export default function Architecture() {
                   onMouseLeave={() => setHoveredNodeA(null)}
                 >
                   <rect 
-                    x="255" y="185" width="90" height="30" rx="4" 
-                    fill="#0F1E35" 
-                    stroke={hoveredNodeA?.id === "sar" ? "#2DD4BF" : "#1A3A5C"} 
+                    x="255" y="185" width="90" height="30" rx="2" 
+                    fill="#FEFCF8" 
+                    stroke={hoveredNodeA?.id === "sar" ? "#B8436E" : "#E0D0BE"} 
                     strokeWidth={hoveredNodeA?.id === "sar" ? "1.5" : "1.2"} 
                     className="transition-all duration-200"
                   />
                   <text 
                     x="300" y="203" textAnchor="middle" 
-                    fill={hoveredNodeA?.id === "sar" ? "#2DD4BF" : "#E8F4FD"} 
-                    fontFamily="JetBrains Mono" fontSize="8" fontWeight="bold"
+                    fill={hoveredNodeA?.id === "sar" ? "#B8436E" : "#1E1610"} 
+                    fontFamily="DM Mono" fontSize="8" fontWeight="bold"
                     className="transition-all duration-200"
                   >Auto SAR Draft</text>
                 </g>
@@ -524,32 +528,32 @@ export default function Architecture() {
                     animate={{ opacity: 1, scale: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.95, y: -4 }}
                     transition={{ duration: 0.12 }}
-                    className="absolute bg-[#050A14]/98 border border-[#2DD4BF]/85 rounded-xl p-4 shadow-[0_0_20px_rgba(45,212,191,0.25)] z-30 max-w-[280px] text-left pointer-events-none"
+                    className="absolute bg-apricot-card/95 border border-apricot-accent/90 rounded p-4 shadow-md backdrop-blur-sm z-30 max-w-[280px] text-left pointer-events-none"
                     style={{
                       left: `${hoveredNodeA.left}%`,
                       top: `${hoveredNodeA.top}%`,
                       transform: "translate(-50%, -105%)",
                     }}
                   >
-                    <div className="flex items-center justify-between gap-4 border-b border-[#1A3A5C]/40 pb-1.5 mb-2">
-                      <span className="font-mono text-[9px] text-[#2DD4BF] font-extrabold uppercase tracking-wider">{hoveredNodeA.category}</span>
-                      {hoveredNodeA.latency && <span className="font-mono text-[8.5px] text-[#7BA7BC] text-right font-medium">{hoveredNodeA.latency}</span>}
+                    <div className="flex items-center justify-between gap-4 border-b border-apricot-border/40 pb-1.5 mb-2">
+                      <span className="font-mono text-[9px] text-apricot-accent font-extrabold uppercase tracking-wider">{hoveredNodeA.category}</span>
+                      {hoveredNodeA.latency && <span className="font-mono text-[8.5px] text-apricot-text-dim text-right font-medium">{hoveredNodeA.latency}</span>}
                     </div>
-                    <h4 className="font-syne font-extrabold text-xs text-[#E8F4FD] uppercase tracking-wide mb-2 flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#2DD4BF] animate-pulse" />
+                    <h4 className="font-serif font-bold text-xs text-apricot-text uppercase tracking-wide mb-2 flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-apricot-accent animate-pulse" />
                       {hoveredNodeA.name}
                     </h4>
                     <ul className="space-y-1">
                       {hoveredNodeA.specs.map((item, idx) => (
-                        <li key={idx} className="font-sans text-[10px] text-[#7BA7BC] leading-relaxed flex items-start gap-1">
-                          <span className="text-[#2DD4BF] shrink-0 font-bold">▪</span>
+                        <li key={idx} className="font-sans text-[10.5px] text-apricot-text-muted leading-relaxed flex items-start gap-1">
+                          <span className="text-apricot-accent shrink-0 font-bold">▪</span>
                           <span className="shrink-1 break-words">{item}</span>
                         </li>
                       ))}
                     </ul>
                     {hoveredNodeA.protocol && (
-                      <div className="mt-2.5 pt-2 border-t border-[#1A3A5C]/35 font-mono text-[8px] text-[#4A9EBF] uppercase flex justify-between tracking-wide">
-                        <span className="text-[#3D6478]">INTERFACE:</span>
+                      <div className="mt-2.5 pt-2 border-t border-apricot-border/40 font-mono text-[8px] text-apricot-accent uppercase flex justify-between tracking-wide">
+                        <span className="text-apricot-text-dim">INTERFACE:</span>
                         <span>{hoveredNodeA.protocol}</span>
                       </div>
                     )}
@@ -557,14 +561,14 @@ export default function Architecture() {
                 )}
               </AnimatePresence>
 
-              <div className="absolute bottom-2 left-2 font-mono text-[8px] text-[#3D6478] flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 bg-[#2DD4BF] rounded-full animate-pulse inline-block" />
+              <div className="absolute bottom-2 left-2 font-mono text-[8.5px] text-apricot-text-dim flex items-center gap-1.5 select-none">
+                <span className="w-1.5 h-1.5 bg-apricot-accent rounded-full animate-pulse inline-block" />
                 SECURE REGULATORY CASCADE STATE // HOVER FOR SPECS
               </div>
             </div>
 
             {/* Description note footer */}
-            <p className="font-sans text-xs text-[#7BA7BC] mt-5 leading-relaxed text-left">
+            <p className="font-sans text-xs text-apricot-text-muted mt-5 leading-relaxed text-left">
               Processes raw USD/USDC on-chain flows by wrapping transactions inside automatic OFAC 
               compliance checks, triggering bank Plaid connections securely and logging SAR reports automatically.
             </p>
@@ -572,34 +576,34 @@ export default function Architecture() {
           </div>
 
           {/* DIAGRAM B - Autonomous Smart City Transit Pipeline */}
-          <div className="glass-panel p-6 bg-[#0F1E35]/40 border border-[#1A3A5C]/45 flex flex-col justify-between h-full hover:border-[#2DD4BF]/45 transition-colors duration-300 relative group">
+          <div className="premium-card p-6 bg-apricot-card border border-apricot-border/80 flex flex-col justify-between h-full hover:border-apricot-accent/40 rounded transition-colors duration-300 relative group shadow-sm">
             
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-[#1A3A5C]/30 pb-4 mb-6">
+            <div className="flex items-center justify-between border-b border-apricot-border/40 pb-4 mb-6 select-none">
               <div className="flex items-center gap-2">
-                <Network className="w-4 h-4 text-[#4A9EBF]" />
-                <span className="font-mono text-[11px] font-bold text-[#E8F4FD] tracking-wider uppercase">
+                <Network className="w-4 h-4 text-apricot-accent" />
+                <span className="font-mono text-[11px] font-bold text-apricot-text tracking-wider uppercase">
                   pipeline_B: URBAN FLOW REAL-TIME PIPELINE
                 </span>
               </div>
-              <span className="font-mono text-[9px] text-[#3D6478]">v3.12 // STREAM</span>
+              <span className="font-mono text-[9px] text-apricot-text-dim">v3.12 // STREAM</span>
             </div>
 
             {/* SVG Content */}
-            <div className="w-full h-72 rounded-lg bg-[#02060F]/90 border border-[#1A3A5C]/50 flex items-center justify-center relative p-4 transition-all duration-300">
+            <div className="w-full h-72 rounded bg-apricot-secondary/20 border border-apricot-border/60 flex items-center justify-center relative p-4 transition-all duration-300 shadow-inner">
               
-              <svg className="w-full h-full text-[#4A9EBF]" viewBox="0 0 460 240">
+              <svg className="w-full h-full text-apricot-accent" viewBox="0 0 460 240">
                 {/* Connectors */}
                 <path d="M 105 40 L 175 40" fill="none" className="animated-flow" />
                 <path d="M 265 40 L 335 40" fill="none" className="animated-flow" />
 
-                <path d="M 60 55 L 60 115" fill="none" stroke="rgba(74, 158, 191, 0.3)" strokeWidth="1.2" />
-                <path d="M 380 55 L 380 115" fill="none" stroke="rgba(74, 158, 191, 0.3)" strokeWidth="1.2" />
+                <path d="M 60 55 L 60 115" fill="none" stroke="rgba(184, 67, 110, 0.15)" strokeWidth="1.2" />
+                <path d="M 380 55 L 380 115" fill="none" stroke="rgba(184, 67, 110, 0.15)" strokeWidth="1.2" />
 
                 <path d="M 105 130 L 175 130" fill="none" className="animated-flow-slow" />
                 <path d="M 265 130 L 335 130" fill="none" className="animated-flow" />
 
-                <path d="M 60 145 L 95 190" fill="none" stroke="rgba(74, 158, 191, 0.3)" strokeWidth="1.2" />
+                <path d="M 60 145 L 95 190" fill="none" stroke="rgba(184, 67, 110, 0.15)" strokeWidth="1.2" />
                 <path d="M 195 200 L 255 200" fill="none" className="animated-flow" />
 
                 {/* Nodes */}
@@ -610,16 +614,16 @@ export default function Architecture() {
                   onMouseLeave={() => setHoveredNodeB(null)}
                 >
                   <rect 
-                    x="15" y="25" width="90" height="30" rx="4" 
-                    fill="#0F1E35" 
-                    stroke={hoveredNodeB?.id === "sensors" ? "#2DD4BF" : "#1A3A5C"} 
+                    x="15" y="25" width="90" height="30" rx="2" 
+                    fill="#FEFCF8" 
+                    stroke={hoveredNodeB?.id === "sensors" ? "#B8436E" : "#E0D0BE"} 
                     strokeWidth={hoveredNodeB?.id === "sensors" ? "1.5" : "1.2"} 
                     className="transition-all duration-200"
                   />
                   <text 
                     x="60" y="43" textAnchor="middle" 
-                    fill={hoveredNodeB?.id === "sensors" ? "#2DD4BF" : "#E8F4FD"} 
-                    fontFamily="JetBrains Mono" fontSize="8" fontWeight="bold"
+                    fill={hoveredNodeB?.id === "sensors" ? "#B8436E" : "#1E1610"} 
+                    fontFamily="DM Mono" fontSize="8" fontWeight="bold"
                     className="transition-all duration-200"
                   >IoT Sensors</text>
                 </g>
@@ -631,16 +635,16 @@ export default function Architecture() {
                   onMouseLeave={() => setHoveredNodeB(null)}
                 >
                   <rect 
-                    x="175" y="25" width="90" height="30" rx="4" 
-                    fill="#0F1E35" 
-                    stroke={hoveredNodeB?.id === "ingest" ? "#2DD4BF" : "#4A9EBF"} 
+                    x="175" y="25" width="90" height="30" rx="2" 
+                    fill="#FEFCF8" 
+                    stroke={hoveredNodeB?.id === "ingest" ? "#B8436E" : "#E0D0BE"} 
                     strokeWidth={hoveredNodeB?.id === "ingest" ? "1.5" : "1.2"} 
                     className="transition-all duration-200"
                   />
                   <text 
                     x="220" y="43" textAnchor="middle" 
-                    fill={hoveredNodeB?.id === "ingest" ? "#2DD4BF" : "#E8F4FD"} 
-                    fontFamily="JetBrains Mono" fontSize="8" fontWeight="bold"
+                    fill={hoveredNodeB?.id === "ingest" ? "#B8436E" : "#1E1610"} 
+                    fontFamily="DM Mono" fontSize="8" fontWeight="bold"
                     className="transition-all duration-200"
                   >Ingestion API</text>
                 </g>
@@ -652,16 +656,16 @@ export default function Architecture() {
                   onMouseLeave={() => setHoveredNodeB(null)}
                 >
                   <rect 
-                    x="335" y="25" width="90" height="30" rx="4" 
-                    fill="#0F1E35" 
-                    stroke={hoveredNodeB?.id === "redis" ? "#2DD4BF" : "#1A3A5C"} 
+                    x="335" y="25" width="90" height="30" rx="2" 
+                    fill="#FEFCF8" 
+                    stroke={hoveredNodeB?.id === "redis" ? "#B8436E" : "#E0D0BE"} 
                     strokeWidth={hoveredNodeB?.id === "redis" ? "1.5" : "1.2"} 
                     className="transition-all duration-200"
                   />
                   <text 
                     x="380" y="43" textAnchor="middle" 
-                    fill={hoveredNodeB?.id === "redis" ? "#2DD4BF" : "#E8F4FD"} 
-                    fontFamily="JetBrains Mono" fontSize="8" fontWeight="bold"
+                    fill={hoveredNodeB?.id === "redis" ? "#B8436E" : "#1E1610"} 
+                    fontFamily="DM Mono" fontSize="8" fontWeight="bold"
                     className="transition-all duration-200"
                   >Redis Stream</text>
                 </g>
@@ -673,16 +677,16 @@ export default function Architecture() {
                   onMouseLeave={() => setHoveredNodeB(null)}
                 >
                   <rect 
-                    x="15" y="115" width="90" height="30" rx="4" 
-                    fill="#0F1E35" 
-                    stroke={hoveredNodeB?.id === "models" ? "#2DD4BF" : "#1A3A5C"} 
+                    x="15" y="115" width="90" height="30" rx="2" 
+                    fill="#FEFCF8" 
+                    stroke={hoveredNodeB?.id === "models" ? "#B8436E" : "#E0D0BE"} 
                     strokeWidth={hoveredNodeB?.id === "models" ? "1.5" : "1.2"} 
                     className="transition-all duration-200"
                   />
                   <text 
                     x="60" y="133" textAnchor="middle" 
-                    fill={hoveredNodeB?.id === "models" ? "#2DD4BF" : "#E8F4FD"} 
-                    fontFamily="JetBrains Mono" fontSize="8" fontWeight="bold"
+                    fill={hoveredNodeB?.id === "models" ? "#B8436E" : "#1E1610"} 
+                    fontFamily="DM Mono" fontSize="8" fontWeight="bold"
                     className="transition-all duration-200"
                   >Tensor Models</text>
                 </g>
@@ -694,16 +698,16 @@ export default function Architecture() {
                   onMouseLeave={() => setHoveredNodeB(null)}
                 >
                   <rect 
-                    x="175" y="115" width="90" height="30" rx="4" 
-                    fill="#0F1E35" 
-                    stroke={hoveredNodeB?.id === "engine" ? "#2DD4BF" : "#2DD4BF"} 
+                    x="175" y="115" width="90" height="30" rx="2" 
+                    fill="#FEFCF8" 
+                    stroke={hoveredNodeB?.id === "engine" ? "#B8436E" : "#B8436E"} 
                     strokeWidth={hoveredNodeB?.id === "engine" ? "1.8" : "1.2"} 
                     className="transition-all duration-200 opacity-90"
                   />
                   <text 
                     x="220" y="133" textAnchor="middle" 
-                    fill={hoveredNodeB?.id === "engine" ? "#E8F4FD" : "#E8F4FD"} 
-                    fontFamily="JetBrains Mono" fontSize="8" fontWeight="bold"
+                    fill={hoveredNodeB?.id === "engine" ? "#1E1610" : "#1E1610"} 
+                    fontFamily="DM Mono" fontSize="8" fontWeight="bold"
                     className="transition-all duration-200"
                   >Traffic Engine</text>
                 </g>
@@ -715,16 +719,16 @@ export default function Architecture() {
                   onMouseLeave={() => setHoveredNodeB(null)}
                 >
                   <rect 
-                    x="335" y="115" width="90" height="30" rx="4" 
-                    fill="#0F1E35" 
-                    stroke={hoveredNodeB?.id === "dashboard" ? "#2DD4BF" : "#1A3A5C"} 
+                    x="335" y="115" width="90" height="30" rx="2" 
+                    fill="#FEFCF8" 
+                    stroke={hoveredNodeB?.id === "dashboard" ? "#B8436E" : "#E0D0BE"} 
                     strokeWidth={hoveredNodeB?.id === "dashboard" ? "1.5" : "1.2"} 
                     className="transition-all duration-200"
                   />
                   <text 
                     x="380" y="133" textAnchor="middle" 
-                    fill={hoveredNodeB?.id === "dashboard" ? "#2DD4BF" : "#E8F4FD"} 
-                    fontFamily="JetBrains Mono" fontSize="8" fontWeight="bold"
+                    fill={hoveredNodeB?.id === "dashboard" ? "#B8436E" : "#1E1610"} 
+                    fontFamily="DM Mono" fontSize="8" fontWeight="bold"
                     className="transition-all duration-200"
                   >City Console</text>
                 </g>
@@ -736,16 +740,16 @@ export default function Architecture() {
                   onMouseLeave={() => setHoveredNodeB(null)}
                 >
                   <rect 
-                    x="95" y="185" width="100" height="30" rx="4" 
-                    fill="#0F1E35" 
-                    stroke={hoveredNodeB?.id === "ev_route" ? "#2DD4BF" : "#4A9EBF"} 
+                    x="95" y="185" width="100" height="30" rx="2" 
+                    fill="#FEFCF8" 
+                    stroke={hoveredNodeB?.id === "ev_route" ? "#B8436E" : "#E0D0BE"} 
                     strokeWidth={hoveredNodeB?.id === "ev_route" ? "1.5" : "1.2"} 
                     className="transition-all duration-200"
                   />
                   <text 
                     x="145" y="203" textAnchor="middle" 
-                    fill={hoveredNodeB?.id === "ev_route" ? "#2DD4BF" : "#E8F4FD"} 
-                    fontFamily="JetBrains Mono" fontSize="8" fontWeight="bold"
+                    fill={hoveredNodeB?.id === "ev_route" ? "#B8436E" : "#1E1610"} 
+                    fontFamily="DM Mono" fontSize="8" fontWeight="bold"
                     className="transition-all duration-200"
                   >EV Opt Router</text>
                 </g>
@@ -757,16 +761,16 @@ export default function Architecture() {
                   onMouseLeave={() => setHoveredNodeB(null)}
                 >
                   <rect 
-                    x="255" y="185" width="90" height="30" rx="4" 
-                    fill="#0F1E35" 
-                    stroke={hoveredNodeB?.id === "carbon" ? "#2DD4BF" : "#1A3A5C"} 
+                    x="255" y="185" width="90" height="30" rx="2" 
+                    fill="#FEFCF8" 
+                    stroke={hoveredNodeB?.id === "carbon" ? "#B8436E" : "#E0D0BE"} 
                     strokeWidth={hoveredNodeB?.id === "carbon" ? "1.5" : "1.2"} 
                     className="transition-all duration-200"
                   />
                   <text 
                     x="300" y="203" textAnchor="middle" 
-                    fill={hoveredNodeB?.id === "carbon" ? "#2DD4BF" : "#E8F4FD"} 
-                    fontFamily="JetBrains Mono" fontSize="8" fontWeight="bold"
+                    fill={hoveredNodeB?.id === "carbon" ? "#B8436E" : "#1E1610"} 
+                    fontFamily="DM Mono" fontSize="8" fontWeight="bold"
                     className="transition-all duration-200"
                   >Carbon Ledger</text>
                 </g>
@@ -781,32 +785,32 @@ export default function Architecture() {
                     animate={{ opacity: 1, scale: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.95, y: -4 }}
                     transition={{ duration: 0.12 }}
-                    className="absolute bg-[#050A14]/98 border border-[#2DD4BF]/85 rounded-xl p-4 shadow-[0_0_20px_rgba(45,212,191,0.25)] z-30 max-w-[280px] text-left pointer-events-none"
+                    className="absolute bg-apricot-card/95 border border-apricot-accent/90 rounded p-4 shadow-md backdrop-blur-sm z-30 max-w-[280px] text-left pointer-events-none"
                     style={{
                       left: `${hoveredNodeB.left}%`,
                       top: `${hoveredNodeB.top}%`,
                       transform: "translate(-50%, -105%)",
                     }}
                   >
-                    <div className="flex items-center justify-between gap-4 border-b border-[#1A3A5C]/40 pb-1.5 mb-2">
-                      <span className="font-mono text-[9px] text-[#2DD4BF] font-extrabold uppercase tracking-wider">{hoveredNodeB.category}</span>
-                      {hoveredNodeB.latency && <span className="font-mono text-[8.5px] text-[#7BA7BC] text-right font-medium">{hoveredNodeB.latency}</span>}
+                    <div className="flex items-center justify-between gap-4 border-b border-apricot-border/40 pb-1.5 mb-2">
+                      <span className="font-mono text-[9px] text-apricot-accent font-extrabold uppercase tracking-wider">{hoveredNodeB.category}</span>
+                      {hoveredNodeB.latency && <span className="font-mono text-[8.5px] text-apricot-text-dim text-right font-medium">{hoveredNodeB.latency}</span>}
                     </div>
-                    <h4 className="font-syne font-extrabold text-xs text-[#E8F4FD] uppercase tracking-wide mb-2 flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#2DD4BF] animate-pulse" />
+                    <h4 className="font-serif font-bold text-xs text-apricot-text uppercase tracking-wide mb-2 flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-apricot-accent animate-pulse" />
                       {hoveredNodeB.name}
                     </h4>
                     <ul className="space-y-1">
                       {hoveredNodeB.specs.map((item, idx) => (
-                        <li key={idx} className="font-sans text-[10px] text-[#7BA7BC] leading-relaxed flex items-start gap-1">
-                          <span className="text-[#2DD4BF] shrink-0 font-bold">▪</span>
+                        <li key={idx} className="font-sans text-[10.5px] text-apricot-text-muted leading-relaxed flex items-start gap-1">
+                          <span className="text-apricot-accent shrink-0 font-bold">▪</span>
                           <span className="shrink-1 break-words">{item}</span>
                         </li>
                       ))}
                     </ul>
                     {hoveredNodeB.protocol && (
-                      <div className="mt-2.5 pt-2 border-t border-[#1A3A5C]/35 font-mono text-[8px] text-[#4A9EBF] uppercase flex justify-between tracking-wide">
-                        <span className="text-[#3D6478]">INTERFACE:</span>
+                      <div className="mt-2.5 pt-2 border-t border-apricot-border/40 font-mono text-[8px] text-apricot-accent uppercase flex justify-between tracking-wide">
+                        <span className="text-apricot-text-dim">INTERFACE:</span>
                         <span>{hoveredNodeB.protocol}</span>
                       </div>
                     )}
@@ -814,13 +818,13 @@ export default function Architecture() {
                 )}
               </AnimatePresence>
 
-              <div className="absolute bottom-2 left-2 font-mono text-[8px] text-[#3D6478] flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 bg-[#4A9EBF] rounded-full animate-pulse inline-block" />
+              <div className="absolute bottom-2 left-2 font-mono text-[8.5px] text-apricot-text-dim flex items-center gap-1.5 select-none">
+                <span className="w-1.5 h-1.5 bg-apricot-accent rounded-full animate-pulse inline-block" />
                 REALTIME SPATIAL CONGESTION LOOP // HOVER FOR SPECS
               </div>
             </div>
 
-            <p className="font-sans text-xs text-[#7BA7BC] mt-5 leading-relaxed text-left">
+            <p className="font-sans text-xs text-apricot-text-muted mt-5 leading-relaxed text-left">
               Ingests millions of simulated and public coordinates from smart city buses, running 
               TensorFlow Lite models inside a Redis pub-sub loop to compute optimum green EV routing pathways.
             </p>
@@ -830,45 +834,45 @@ export default function Architecture() {
         </div>
 
         {/* Methodology Design Principles */}
-        <div id="methodology-card" className="glass-panel p-6 sm:p-8 bg-[#0F1E35]/20 border border-[#1A3A5C]/40 text-left">
+        <div id="methodology-card" className="premium-card p-6 sm:p-8 bg-apricot-card border border-apricot-border/80 text-left shadow-sm rounded">
           
           <div className="flex items-center gap-2 mb-6">
-            <Cpu className="w-5 h-5 text-[#4A9EBF]" />
-            <h3 className="font-syne font-bold text-base text-[#E8F4FD] uppercase tracking-wider">
+            <Cpu className="w-5 h-5 text-apricot-accent" />
+            <h3 className="font-serif font-bold text-base text-apricot-text uppercase tracking-wider">
               Ankit's Systems Design Methodology
             </h3>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 font-sans">
             
-            <div className="border-l border-[#1A3A5C] pl-4">
-              <span className="font-mono text-[10px] text-[#4A9EBF] block mb-1">PHASE 01 //</span>
-              <h4 className="font-bold text-xs text-[#E8F4FD] uppercase tracking-wide">Boundary Definition</h4>
-              <p className="text-[11px] text-[#7BA7BC] mt-1.5 leading-relaxed">
+            <div className="border-l border-apricot-border pl-4">
+              <span className="font-mono text-[10px] text-apricot-accent block mb-1">PHASE 01 //</span>
+              <h4 className="font-semibold text-xs text-apricot-text uppercase tracking-wide">Boundary Definition</h4>
+              <p className="text-[11px] text-apricot-text-muted mt-1.5 leading-relaxed">
                 Establishing strict functional constraints, estimating data load volumes, and drawing clear compliance parameters first.
               </p>
             </div>
 
-            <div className="border-l border-[#1A3A5C] pl-4">
-              <span className="font-mono text-[10px] text-[#2DD4BF] block mb-1">PHASE 02 //</span>
-              <h4 className="font-bold text-xs text-[#E8F4FD] uppercase tracking-wide">Topology Mapping</h4>
-              <p className="text-[11px] text-[#7BA7BC] mt-1.5 leading-relaxed">
+            <div className="border-l border-apricot-border pl-4">
+              <span className="font-mono text-[10px] text-apricot-accent block mb-1">PHASE 02 //</span>
+              <h4 className="font-semibold text-xs text-apricot-text uppercase tracking-wide">Topology Mapping</h4>
+              <p className="text-[11px] text-apricot-text-muted mt-1.5 leading-relaxed">
                 Drafting data pipeline diagrams. Defining event queues, pub-sub clusters, database boundaries, and schema schemas.
               </p>
             </div>
 
-            <div className="border-l border-[#1A3A5C] pl-4">
-              <span className="font-mono text-[10px] text-[#7BA7BC] block mb-1">PHASE 03 //</span>
-              <h4 className="font-bold text-xs text-[#E8F4FD] uppercase tracking-wide">Interface Compilation</h4>
-              <p className="text-[11px] text-[#7BA7BC] mt-1.5 leading-relaxed">
+            <div className="border-l border-apricot-border pl-4">
+              <span className="font-mono text-[10px] text-apricot-accent block mb-1">PHASE 03 //</span>
+              <h4 className="font-semibold text-xs text-apricot-text uppercase tracking-wide">Interface Compilation</h4>
+              <p className="text-[11px] text-apricot-text-muted mt-1.5 leading-relaxed">
                 Writing strict typings, compiling protocol payloads, drafting precise gRPC or JSON interfaces before coding bodies.
               </p>
             </div>
 
-            <div className="border-l border-[#1A3A5C] pl-4">
-              <span className="font-mono text-[10px] text-[#E8F4FD]/40 block mb-1">PHASE 04 //</span>
-              <h4 className="font-bold text-xs text-[#E8F4FD] uppercase tracking-wide">Hardening & Tests</h4>
-              <p className="text-[11px] text-[#7BA7BC] mt-1.5 leading-relaxed">
+            <div className="border-l border-apricot-border pl-4">
+              <span className="font-mono text-[10px] text-apricot-text-dim block mb-1">PHASE 04 //</span>
+              <h4 className="font-semibold text-xs text-apricot-text uppercase tracking-wide">Hardening & Tests</h4>
+              <p className="text-[11px] text-apricot-text-muted mt-1.5 leading-relaxed">
                 Adding Redis cache boundaries, optimizing database indexes, writing concurrent load stress tests, and final deployment.
               </p>
             </div>
